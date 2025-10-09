@@ -1169,24 +1169,181 @@ html {
         grid-template-columns: 1fr;
         gap: 24px;
     }
-    
+
     .certificate-image {
         height: 200px;
     }
-    
+
     .certificate-content {
         padding: 20px;
     }
-    
+
     .certificate-content h3 {
         font-size: 1.1rem;
     }
-    
+
     .cert-hash {
         padding: 8px;
     }
-    
+
     .hash-text {
         font-size: 0.65rem;
+    }
+}
+
+/* Learning Records Section */
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.learning-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.learning-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+.learning-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.learning-card:hover::before {
+    opacity: 1;
+}
+
+.learning-image {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.learning-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform 0.4s ease;
+}
+
+.learning-card:hover .learning-image img {
+    transform: scale(1.05);
+}
+
+.learning-content {
+    padding: 28px;
+}
+
+.learning-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.learning-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.certificate-hash {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.certificate-hash:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.hash-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.certificate-hash code {
+    display: block;
+    font-family: 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: #1e293b;
+    word-break: break-all;
+    line-height: 1.6;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.achievement-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 12px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+@media (max-width: 768px) {
+    .learning-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .learning-image {
+        height: 200px;
+    }
+
+    .learning-content {
+        padding: 20px;
+    }
+
+    .learning-content h3 {
+        font-size: 1.1rem;
+    }
+
+    .learning-content h4 {
+        font-size: 1rem;
+    }
+
+    .certificate-hash {
+        padding: 12px;
+    }
+
+    .certificate-hash code {
+        font-size: 0.7rem;
+        padding: 10px;
     }
 }

@@ -213,6 +213,12 @@ class AnimationObserver {
         achievementItems.forEach(item => {
             observer.observe(item);
         });
+
+        // Observe learning cards
+        const learningCards = document.querySelectorAll('.learning-card');
+        learningCards.forEach(card => {
+            observer.observe(card);
+        });
     }
 }
 
@@ -380,7 +386,19 @@ document.addEventListener('DOMContentLoaded', () => {
         card.addEventListener('mouseenter', () => {
             card.style.transform = 'translateY(-12px) scale(1.02)';
         });
-        
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Add hover effects to learning cards
+    const learningCards = document.querySelectorAll('.learning-card');
+    learningCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-12px) scale(1.02)';
+        });
+
         card.addEventListener('mouseleave', () => {
             card.style.transform = 'translateY(0) scale(1)';
         });
