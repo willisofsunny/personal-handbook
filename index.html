@@ -175,6 +175,9 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
 .award { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; overflow: hidden; }
 .award > div { padding: var(--space-28); }
 .award > img { width: 100%; height: 100%; object-fit: cover; }
+/* 直式證書整張放，不裁切 */
+.award.whole { grid-template-columns: minmax(0, 1fr) auto; }
+.award.whole > img { width: auto; height: 33rem; margin: var(--space-28); padding: var(--space-12); background: var(--frame); border-radius: var(--radius-card); object-fit: contain; }
 .articles { display: grid; gap: var(--space-16); margin-block: var(--space-20); }
 
 /* 學習紀錄：一張卡，一行一筆 */
@@ -220,13 +223,15 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
   .group-title { font-size: 1.3125rem; line-height: 1.45; }
   .result { font-size: 4rem; letter-spacing: -.015625em; }
   .figure { font-size: 1.75rem; }
-  .split, .job, .award { grid-template-columns: minmax(0, 1fr); }
+  .split, .job, .award, .award.whole { grid-template-columns: minmax(0, 1fr); }
   .split { gap: var(--space-28); }
   .job { grid-template-rows: none; gap: var(--space-28); }
   .job > .points { grid-area: auto; }
   .group, .more { margin-top: var(--space-40); }
   .fit .row { grid-template-columns: minmax(0, 1fr); }
-  .award > img { order: -1; aspect-ratio: 4 / 3; }
+  .award > img { order: -1; }
+  .award:not(.whole) > img { aspect-ratio: 4 / 3; }
+  .award.whole > img { width: min(100% - 2 * var(--space-12), 26rem); height: auto; margin: var(--space-12) auto 0; }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row > div { grid-column: 1 / -1; }
   .row time { grid-area: 1 / 2; }
@@ -793,14 +798,14 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
     <div class="wrap">
       <h2 class="section-title" data-tc="學歷與獲獎" data-en="Education">学历与获奖</h2>
       <div class="stack">
-        <article class="card award">
+        <article class="card award whole">
           <div>
             <p class="label"><span data-tc="騰訊元器、人人都是產品經理" data-en="Tencent Yuanqi, Woshipm">腾讯元器、人人都是产品经理</span><span class="date">2026</span></p>
             <h3 class="kicker" data-tc="騰訊元器智能體​創作與分享大賽​一等獎" data-en="First prize, Tencent Yuanqi Agent Creation and Sharing Contest">腾讯元器智能体​创作与分享大赛​一等奖</h3>
             <p class="text" data-tc="得獎作品是我在騰訊元器上搭建的美妝多 Agent 專家團隊。主 Agent 拆解問題，轉給配方研發、法規合規等專家 Agent 查知識庫回答，再彙整成一份建議。" data-en="The winning entry is a team of beauty-industry agents I built on Tencent Yuanqi. A lead agent breaks down each question and hands it to specialists such as formula R&amp;D and regulatory compliance. They answer from a knowledge base, and the lead agent merges their views into one recommendation.">获奖作品是我在腾讯元器上搭建的美妆多 Agent 专家团队。主 Agent 拆解问题，转给配方研发、法规合规等专家 Agent 检索知识库回答，再整合成一份建议。</p>
             <p class="links"><a class="link" href="https://www.woshipm.com/ai/6311529.html" data-tc="查看作品" data-en="View project">查看作品</a><a class="link" href="https://www.woshipm.com/it/6328922.html" data-tc="獲獎名單（筆名 PM宣仔）" data-en="Winners list (pen name PM⁠宣仔)">获奖名单（笔名 PM宣仔）</a></p>
           </div>
-          <img src="images/award-2026.webp" width="1120" height="840" alt="腾讯元器智能体创作与分享大赛的获奖证书，许智宣获一等奖" data-alt-tc="騰訊元器智能體創作與分享大賽的獲獎證書，許智宣獲一等獎" data-alt-en="Award certificate from the Tencent Yuanqi Agent Creation and Sharing Contest, first prize, Xu Zhixuan" loading="lazy">
+          <img src="images/cert-yuanqi-2026.webp" width="1000" height="1414" alt="腾讯元器智能体创作与分享大赛的获奖证书，许智宣获一等奖，2026 年 3 月 11 日颁发" data-alt-tc="騰訊元器智能體創作與分享大賽的獲獎證書，許智宣獲一等獎，2026 年 3 月 11 日頒發" data-alt-en="Award certificate from the Tencent Yuanqi Agent Creation and Sharing Contest: first prize, Xu Zhixuan, issued March 11, 2026" loading="lazy">
         </article>
         <article class="card award">
           <div>
