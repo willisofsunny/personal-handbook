@@ -1,569 +1,925 @@
-
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hans" id="top">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>許智宣 - 資深產品經理 | Senior Product Manager</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        /* Floating Portfolio Button */
-        .floating-portfolio-btn {
-            position: fixed !important;
-            bottom: 30px !important;
-            right: 30px !important;
-            width: 140px !important;
-            height: 60px !important;
-            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1) !important;
-            background-size: 300% 300% !important;
-            border-radius: 30px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 8px !important;
-            color: white !important;
-            font-size: 16px !important;
-            font-weight: 700 !important;
-            text-decoration: none !important;
-            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.6) !important;
-            z-index: 9999 !important;
-            transition: all 0.4s ease !important;
-            backdrop-filter: blur(15px) !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            cursor: pointer !important;
-            animation: gradientShift 3s ease infinite, floatBounce 2s ease-in-out infinite !important;
-            overflow: hidden !important;
-            transform-origin: bottom right !important;
-        }
-        
-        .floating-portfolio-btn:hover {
-            transform: translateY(-4px) scale(1.08) !important;
-            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.8) !important;
-            background: linear-gradient(135deg, #ff4757, #3742fa, #2f3542) !important;
-            background-size: 400% 400% !important;
-            border: 2px solid rgba(255, 255, 255, 0.8) !important;
-        }
-        
-        .floating-portfolio-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
-            border-radius: inherit;
-            z-index: -1;
-            opacity: 0;
-            transform: scale(0.9);
-            transition: opacity 0.3s ease, transform 0.4s ease;
-        }
-        
-        .floating-portfolio-btn:hover::before {
-            opacity: 1;
-            transform: scale(1.08);
-        }
-        
-        .floating-portfolio-btn i {
-            transition: transform 0.3s ease;
-        }
-        
-        .floating-portfolio-btn:hover i {
-            transform: rotate(10deg);
-        }
-        
-        /* Tooltip for floating button */
-        .floating-portfolio-btn::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            right: 100%;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            margin-right: 12px;
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .floating-portfolio-btn:hover::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(-50%) translateX(-4px);
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .floating-portfolio-btn {
-                width: 60px;
-                height: 60px;
-                font-size: 24px;
-                bottom: 20px;
-                right: 20px;
-            }
-            
-            .floating-portfolio-btn::after {
-                font-size: 12px;
-                padding: 6px 8px;
-            }
-        }
-        
-        /* Animation keyframes */
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
-            }
-            50% {
-                box-shadow: 0 8px 32px rgba(59, 130, 246, 0.6);
-            }
-            100% {
-                box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
-            }
-        }
-        
-        .floating-portfolio-btn {
-            animation: pulse 2s infinite;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>许智宣｜AI 产品经理，求职 FDE</title>
+<meta name="description" content="许智宣，AI 产品经理。我帮企业把 AI 和系统接进日常业务，目标是深圳的 FDE 岗位。">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://willisofsunny.github.io/personal-handbook/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://willisofsunny.github.io/personal-handbook/">
+<meta property="og:title" content="许智宣｜AI 产品经理">
+<meta property="og:description" content="许智宣，AI 产品经理。我帮企业把 AI 和系统接进日常业务，目标是深圳的 FDE 岗位。">
+<meta property="og:image" content="https://willisofsunny.github.io/personal-handbook/images/share.png">
+<meta name="text-scale" content="scale">
+<link rel="preload" href="fonts/Inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 視覺依據：許智宣個人網站設計簡報。換顏色只改 :root 裡的變數。 -->
+<style>
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-latin-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0-FF, U+2010-2013, U+2022, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+:root {
+  color-scheme: light;
+  --canvas: #ffffff;
+  --band: #f1f5f9;
+  --line: #e2e8f0;
+  --muted: #64748b;
+  --brand: #3b82f6;
+  --label: #7c3aed;
+  --ink: #1e293b;
+  --ink-2: #475569;
+  --accent: #2563eb;
+  --accent-press: #1d4ed8;
+  --accent-on: #ffffff;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-28: 28px;
+  --space-40: 40px;
+  --space-64: 64px;
+  --space-section: 90px;
+  --gutter: 76px;
+  --radius-card: 28px;
+  --radius-pill: 9999px;
+  --target: 44px;
+  --page-max: 1200px;
+  --sans: "Inter", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+:root:lang(zh-Hans) {
+  --sans: "Inter", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+@media (max-width: 1023px) { :root { --gutter: 40px; } }
+@media (max-width: 768px) { :root { --space-section: 64px; } }
+
+/* 基本 */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 43px; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, p, ul, dl, dd { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+ul { list-style: none; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.wrap { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--space-20); }
+/* 段落白灰交替，卡片底色和段落相反 */
+.block { --card: var(--band); --frame: var(--canvas); padding-block: var(--space-section); }
+.band { --card: var(--canvas); --frame: var(--band); background: var(--band); }
+.phrase { display: inline-block; }
+
+/* 字級 */
+.hero-line { font-size: 3rem; line-height: 1.25; font-weight: 600; }
+.section-title { font-size: 2.5rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.group-title { font-size: 1.75rem; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+.kicker { font-size: 1.3125rem; line-height: 1.45; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.point { font-weight: 600; }
+.label { font-size: .875rem; line-height: 1.6; font-weight: 600; color: var(--label); }
+.date { display: inline-block; margin-inline-start: 1em; white-space: nowrap; }
+.small { font-size: .875rem; line-height: 1.6; }
+.text { color: var(--ink-2); max-width: 35em; text-wrap: pretty; }
+.result, .figure { font-weight: 600; font-variant-numeric: lining-nums; word-break: keep-all; overflow-wrap: anywhere; }
+.result { font-size: 5rem; line-height: 1.05; letter-spacing: -.015em; }
+.figure { font-size: 2.5rem; line-height: 1.25; }
+.unit { font-size: .5em; letter-spacing: 0; margin-inline-start: .08em; }
+.before { margin-inline: 0 .08em; }
+.unit:empty { margin: 0; }
+
+/* 按鈕與連結 */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: var(--target); padding: 0 var(--space-28); border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-on); font-size: 1.0625rem; line-height: 1.2; font-weight: 500; white-space: nowrap; transition: background-color .2s; }
+.btn-small { min-height: 32px; padding: 0 var(--space-16); font-size: .875rem; }
+.btn-small::after { content: ""; position: absolute; inset: -6px 0; }
+.btn-outline { background: none; border: 1px solid var(--muted); color: var(--ink); transition: border-color .2s; }
+.link { position: relative; display: inline-block; overflow-wrap: anywhere; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .2s; }
+.link::after { content: ""; position: absolute; inset: -8px 0; }
+.btn:active { background: var(--accent-press); }
+.btn-outline:active { background: none; border-color: var(--ink); }
+.link:active { color: var(--accent-press); }
+@media (hover: hover) {
+  .btn:hover { background: var(--accent-press); }
+  .btn-outline:hover { background: none; border-color: var(--ink); }
+  .link:hover { color: var(--accent-press); }
+}
+
+/* 導覽列 */
+.nav { position: sticky; top: 0; z-index: 1; background: var(--canvas); }
+.nav::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
+.nav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-20); min-height: 44px; }
+.nav-name { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.nav-side { display: flex; align-items: center; gap: var(--space-20); }
+.nav-links { display: none; gap: 0 var(--space-20); }
+.nav-links a { display: flex; align-items: center; min-height: 44px; color: var(--ink-2); transition: color .2s; }
+.lang { display: flex; margin-inline-end: -6px; }
+.lang button { min-width: 26px; min-height: 44px; margin: 0; padding: 0 6px; color: var(--ink-2); }
+.lang button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+/* 段落連結：螢幕窄時放在首屏按鈕下面 */
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-20); margin-top: var(--space-20); font-weight: 500; }
+.jump a { display: flex; align-items: center; min-height: var(--target); transition: color .2s; }
+@media (hover: hover) { .nav-links a:hover, .jump a:hover { color: var(--accent-press); } }
+
+/* 首屏 */
+.intro { display: grid; justify-items: center; gap: var(--space-20); text-align: center; }
+.avatar { width: 96px; height: 96px; border-radius: var(--radius-pill); }
+.intro .kicker { margin-top: var(--space-8); }
+.intro .btn { margin-top: var(--space-20); }
+
+/* 兩欄：左邊標題，右邊內容 */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-40) var(--gutter); }
+.lead { margin-top: var(--space-12); text-wrap: balance; }
+.stats { align-self: end; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); gap: var(--space-20); }
+
+/* 卡片 */
+.card { padding: var(--space-28); border-radius: var(--radius-card); background: var(--card); }
+.card .label + .kicker { margin-top: var(--space-8); }
+.card .kicker + .text { margin-top: var(--space-12); }
+.stack, .cards { display: grid; gap: var(--space-20); margin-top: var(--space-40); }
+.group { margin-top: var(--space-64); }
+.section-title + .group, .lead + .group { margin-top: var(--space-40); }
+.group .stack, .group .cards { margin-top: var(--space-20); }
+.stack > .cards { margin-top: 0; }
+.group > .rows { margin-top: var(--space-20); }
+.more { margin-top: var(--space-64); }
+.more > summary { max-width: 100%; padding-block: var(--space-8); cursor: pointer; list-style: none; white-space: normal; text-align: center; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "＋"; margin-inline-start: .5em; }
+.more[open] > summary::after { content: "－"; }
+.more > summary + .group { margin-top: var(--space-40); }
+
+/* 關於我、工作經驗卡：左上是標題，右邊是內容，左下是數字。手機上由上到下，以數字結尾 */
+.job { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-40) var(--gutter); }
+.points { display: grid; align-content: start; gap: var(--space-20); }
+.job > .points { grid-area: 1 / 2 / 3 / 3; }
+.nums { align-self: end; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5rem, 50% - var(--space-20) / 2)), 1fr)); gap: var(--space-28) var(--space-20); }
+.nums > :first-child { grid-column: 1 / -1; }
+.note { margin-top: var(--space-8); color: var(--ink-2); text-wrap: balance; }
+.figure + .note { margin-top: 0; }
+.early { margin-top: var(--space-28); }
+
+/* 作品卡、專長卡 */
+.work { display: flex; flex-direction: column; }
+.tags { margin-top: var(--space-12); color: var(--ink-2); }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-16) var(--space-20); margin-top: auto; padding-top: var(--space-20); }
+.split .links { margin-top: 0; }
+.shot { width: 100%; height: auto; margin-top: auto; border: 1px solid var(--line); border-radius: var(--radius-card); }
+.links + .shot { margin-top: var(--space-28); }
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-20); margin-top: var(--space-20); }
+
+/* 獲獎卡：一邊文字，一邊滿版照片 */
+.award { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; overflow: hidden; }
+.award > div { padding: var(--space-28); }
+.award > img { width: 100%; height: 100%; object-fit: cover; }
+.articles { display: grid; gap: var(--space-16); margin-block: var(--space-20); }
+
+/* 學習紀錄：一張卡，一行一筆 */
+.rows { padding-block: var(--space-8); }
+.row { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: var(--space-8) var(--space-20); padding-block: var(--space-20); }
+.row + .row { border-top: 1px solid var(--line); }
+.row .label { line-height: 1.7; padding-top: .1em; }
+.row time { color: var(--ink-2); }
+/* 職位對照：左邊是要求，右邊是做過的事 */
+.fit { margin-top: var(--space-40); }
+.fit .row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: baseline; gap: var(--space-8) var(--gutter); }
+.fit .row > .text { margin-top: 0; }
+.hash { margin-top: var(--space-8); color: var(--ink-2); overflow-wrap: anywhere; }
+.cert { margin-top: var(--space-8); }
+.cert summary { width: fit-content; cursor: pointer; list-style: none; }
+.cert summary::-webkit-details-marker { display: none; }
+.cert img { width: 100%; max-width: 560px; height: auto; margin-block: var(--space-16) var(--space-8); padding: var(--space-12); background: var(--frame); border-radius: var(--radius-card); }
+
+/* 聯絡、頁尾 */
+.contact { display: grid; justify-items: center; gap: var(--space-28); text-align: center; }
+.ways { display: grid; grid-template-columns: auto auto; gap: var(--space-12) var(--space-20); text-align: start; }
+.ways dt { color: var(--ink-2); }
+.foot { padding-block: var(--space-28); color: var(--ink-2); }
+
+/* 英文 */
+:root:lang(en) .phrase { display: inline; }
+:root:lang(en) .hero-line { text-wrap: balance; }
+
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+  .jump { display: none; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .hero-line { font-size: 2rem; line-height: 1.35; }
+  .section-title { font-size: 1.75rem; line-height: 1.35; }
+  .group-title { font-size: 1.3125rem; line-height: 1.45; }
+  .result { font-size: 4rem; letter-spacing: -.015625em; }
+  .figure { font-size: 1.75rem; }
+  .split, .job, .award { grid-template-columns: minmax(0, 1fr); }
+  .split { gap: var(--space-28); }
+  .job { grid-template-rows: none; gap: var(--space-28); }
+  .job > .points { grid-area: auto; }
+  .group, .more { margin-top: var(--space-40); }
+  .fit .row { grid-template-columns: minmax(0, 1fr); }
+  .award > img { order: -1; aspect-ratio: 4 / 3; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row > div { grid-column: 1 / -1; }
+  .row time { grid-area: 1 / 2; }
+}
+@media (max-width: 359px) {
+  .hero-line { font-size: 1.75rem; }
+  .nav-row, .nav-side { column-gap: var(--space-12); }
+  .btn-small { padding-inline: var(--space-12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .link, .nav-links a, .jump a { transition: none; }
+}
+</style>
 </head>
 <body>
-    <!-- Language Switcher -->
-    <div class="language-switcher">
-        <button class="lang-btn active" data-lang="zh-TW">
-            <i class="fas fa-flag"></i> 繁體中文
-        </button>
-        <button class="lang-btn" data-lang="zh-CN">
-            <i class="fas fa-flag"></i> 简体中文
-        </button>
-        <button class="lang-btn" data-lang="en">
-            <i class="fas fa-flag"></i> English
-        </button>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="nav-name small" href="#top" data-tc="許智宣" data-en="Xu Zhixuan">许智宣</a>
+    <nav class="nav-links small" aria-label="頁面導覽 Sections"><a href="#fit" data-tc="職位對照" data-en="FDE fit">岗位匹配</a><a href="#about" data-tc="關於我" data-en="About">关于我</a><a href="#experience" data-tc="工作經驗" data-en="Experience">工作经历</a><a href="#work" data-tc="作品" data-en="Work">作品</a><a href="#skills" data-tc="專長" data-en="Skills">技能</a><a href="#education" data-tc="學歷與獲獎" data-en="Education">学历与获奖</a><a href="#contact" data-tc="聯絡方式" data-en="Contact">联系方式</a></nav>
+    <div class="nav-side">
+      <div class="lang small" role="group" aria-label="語言 Language">
+        <button type="button" class="small" lang="zh-Hans" data-lang="zh-Hans" aria-pressed="true">简</button><button type="button" class="small" lang="zh-Hant" data-lang="zh-Hant" aria-pressed="false">繁</button><button type="button" class="small" lang="en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-small" href="mailto:zhixuan.willis@gmail.com" data-tc="寫信給我" data-en="Email me">写信给我</a>
     </div>
+  </div>
+</header>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="profile-section">
-                <div class="profile-image">
-                    <img src="image/头像.PNG" alt="許智宣" class="avatar">
-                </div>
-                <div class="profile-info">
-                    <h1 class="name" data-zh-TW="許智宣" data-zh-CN="许智宣" data-en="Xu Zhixuan">許智宣</h1>
-                    <h2 class="title" data-zh-TW="資深產品經理" data-zh-CN="资深产品经理" data-en="Senior Product Manager">資深產品經理</h2>
-                    <p class="tagline" data-zh-TW="專注於用戶體驗與產品策略的資深產品經理" data-zh-CN="专注于用户体验与产品策略的资深产品经理" data-en="Senior Product Manager focused on user experience and product strategy">專注於用戶體驗與產品策略的資深產品經理</p>
-                </div>
-            </div>
+<main>
+  <section class="block">
+    <div class="wrap intro">
+      <img class="avatar" src="images/avatar.webp" width="96" height="96" alt="许智宣的头像" data-alt-tc="許智宣的頭像" data-alt-en="Portrait of Xu Zhixuan">
+      <p class="kicker" data-tc="許智宣，AI 產品經理" data-en="Xu Zhixuan, AI product manager">许智宣，AI 产品经理</p>
+      <h1 class="hero-line">
+        <span class="phrase"><span class="phrase" data-tc="我幫企業把 AI 和系統" data-en="I bring AI and business systems into daily operations, and I am looking for an FDE role in Shenzhen">我帮企业把 AI 和系统</span><span class="phrase" data-tc="接進日常業務，" data-en="">接进日常业务，</span></span><span class="phrase"><span class="phrase" data-tc="目標是深圳的" data-en="">目标是深圳的</span> <span class="phrase" data-tc="FDE 職位" data-en="">FDE 岗位</span></span>
+      </h1>
+      <a class="btn" href="mailto:zhixuan.willis@gmail.com" data-tc="寫信給我" data-en="Email me">写信给我</a>
+      <nav class="jump" aria-label="頁面導覽 Sections"><a href="#fit" data-tc="職位對照" data-en="FDE fit">岗位匹配</a><a href="#about" data-tc="關於我" data-en="About">关于我</a><a href="#experience" data-tc="工作經驗" data-en="Experience">工作经历</a><a href="#work" data-tc="作品" data-en="Work">作品</a><a href="#skills" data-tc="專長" data-en="Skills">技能</a><a href="#education" data-tc="學歷與獲獎" data-en="Education">学历与获奖</a><a href="#contact" data-tc="聯絡方式" data-en="Contact">联系方式</a></nav>
+    </div>
+  </section>
+
+  <section class="band block" id="fit">
+    <div class="wrap">
+      <h2 class="section-title" data-tc="對照 FDE 的職位要求" data-en="Measured against FDE job requirements">对照 FDE 的岗位要求</h2>
+      <p class="text lead" data-tc="深圳的 FDE（前線部署工程師）職缺常見七項要求，每項附上我做過的事。" data-en="Seven requirements that keep coming up in Shenzhen FDE openings, each matched with work I have done.">深圳的 FDE（前线部署工程师）岗位常见七项要求，每项附上我做过的事。</p>
+      <ul class="card rows fit">
+        <li class="row">
+          <h3 class="kicker" data-tc="到現場找需求" data-en="Find the real need on site">进现场挖需求</h3>
+          <p class="text" data-tc="在愛學習駐點，了解教研人員和合作機構怎麼做教材，再規劃系統重構。在鼎恆數位訪談客戶，找出排班是最大的痛點，推動 3 個大客戶續約。" data-en="At Aixuexi I worked on site with curriculum teams and partner schools before planning the rebuild. At Tripleone, customer interviews showed that shift scheduling was the biggest pain point, which helped win three major renewals.">在爱学习驻场调研，了解教研人员和合作机构怎么做教材，再规划系统重构。在鼎恒数位访谈客户，找到排班这个最大的痛点，推动 3 个大客户续约。</p>
+        </li>
+        <li class="row">
+          <h3 class="kicker" data-tc="快速做出原型" data-en="Prototype fast">快速做 Demo 和 PoC</h3>
+          <p class="text" data-tc="2 個月內從 0 到 1 完成排班系統的核心功能。七個 AI 人資原型和紀錄放在 AI_POC，其中 AI 排班做過易用性測試，並依痛點排出改善順序。" data-en="Built the core of a scheduling system from zero to one in two months. AI_POC holds seven AI prototypes and write-ups for HR. The AI scheduler went through usability testing, with fixes ranked by pain point.">2 个月内从 0 到 1 完成排班系统的核心功能。七个 AI 人力资源原型和记录放在 AI_POC，其中 AI 排班做过易用性测试，并按痛点排出改进顺序。</p>
+        </li>
+        <li class="row">
+          <h3 class="kicker" data-tc="串接企業系統" data-en="Integrate enterprise systems">对接企业系统</h3>
+          <p class="text" data-tc="把 BPM 簽核和 Shopify 訂單接上 NetSuite ERP，做出物流出貨的轉檔工具，並用 SuiteScript 和 SuiteQL 自建 34 項功能。" data-en="Connected BPM approvals and Shopify orders to NetSuite ERP, made a tool that turns orders into shipping files, and built 34 features with SuiteScript and SuiteQL.">把 BPM 审批和 Shopify 订单对接到 NetSuite ERP，做出物流发货的数据转换工具，并用 SuiteScript 和 SuiteQL 自建 34 项功能。</p>
+        </li>
+        <li class="row">
+          <h3 class="kicker" data-tc="做 RAG 和 Agent 應用" data-en="Build RAG and agent applications">落地 RAG 和 Agent 应用</h3>
+          <p class="text" data-tc="用 LightRAG 為保養品牌建立約 480MB 的知識庫。設計四種 AI 角色分工的 HR Co-Agents 框架。另外寫了一個管理多個 AI Agent 的主管程式，重要動作由我核准才執行。" data-en="Built a knowledge base of about 480 MB for a skincare brand with LightRAG. Designed the HR Co-Agents framework, where four AI roles share the work. Also wrote a supervisor that manages several AI agents and waits for my approval before important actions.">用 LightRAG 为护肤品牌搭建约 480MB 的知识库。设计四种 AI 角色分工的 HR Co-Agents 框架。另外写了一个管理多个 AI Agent 的主控程序，重要操作由我批准才执行。</p>
+        </li>
+        <li class="row">
+          <h3 class="kicker" data-tc="用 AI 寫程式並上線" data-en="Ship with AI coding">用 AI Coding 交付</h3>
+          <p class="text" data-tc="用 Claude Code 開發並上線自己的產品。跨國化妝品法規稽核系統收錄五個市場約 6,800 條規定。日文自學教室有 1,168 項自動測試，推送後自動測試和部署。" data-en="I use Claude Code to build and ship my own products. The cosmetics compliance checker covers about 6,800 regulation entries across five markets. The Japanese classroom has 1,168 automated tests, and every push is tested and deployed automatically.">用 Claude Code 开发并上线自己的产品。跨国化妆品法规稽核系统收录五个市场约 6,800 条规定。日文自学教室有 1,168 项自动化测试，推送后自动测试和部署。</p>
+        </li>
+        <li class="row">
+          <h3 class="kicker" data-tc="推動上線和培訓" data-en="Drive go-live and training">推动上线和培训</h3>
+          <p class="text" data-tc="NetSuite ERP 從啟動到上線約 10 個月，涵蓋採購到財務的七大流程。我負責跨部門協調、主檔整理、操作手冊和教育訓練教材。在金吉列也完成過百人規模的內部培訓。" data-en="NetSuite ERP went from kickoff to go-live in about ten months, across seven processes from purchasing to finance. I handled cross-department coordination, master data, operation manuals and training materials. At JJL I also ran in-house training for about a hundred people.">NetSuite ERP 从启动到上线约 10 个月，覆盖采购到财务的七大流程。我负责跨部门协调、主数据整理、操作手册和培训教材。在金吉列也完成过百人级的内部培训。</p>
+        </li>
+        <li class="row">
+          <h3 class="kicker" data-tc="沉澱方法、對外講解" data-en="Share methods and present">沉淀方法、对外宣讲</h3>
+          <p class="text" data-tc="製作 FDE、Claude Code、Vibe Coding 和 AI 辦公力四套課程，每套十堂，發布在 YouTube 和 B 站。獲選人人都是產品經理 2022 年度優秀作者，並獲得 2025 羅技智簡大賽亞軍。" data-en="Made four video courses of ten lessons each, on FDE, Claude Code, vibe coding and AI at work, published on YouTube and Bilibili. Named an Outstanding Author of 2022 by Woshipm, and runner-up in the 2025 Logitech Smart Brief Competition.">制作 FDE、Claude Code、Vibe Coding 和 AI 办公力四套课程，每套十堂，发布在 YouTube 和 B 站。获评人人都是产品经理 2022 年度优秀作者，并获得 2025 罗技智简大赛亚军。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="job">
+        <div>
+          <h2 class="section-title" data-tc="關於我" data-en="About">关于我</h2>
+          <p class="kicker lead" data-tc="產品經理出身，會寫程式，做過企業系統導入" data-en="A product manager who codes and has rolled out enterprise systems">产品经理出身，会写代码，做过企业系统实施</p>
         </div>
-    </header>
+        <div class="points">
+          <p class="text" data-tc="十年產品經驗，在大陸和台灣都工作過，做過教育、HR SaaS、Web3 和保養品。在 SaaS、教育科技和 Web3 都從 0 到 1 做過產品，獨立規劃過億元級的產品線，透過系統性重構讓效率提升 30%，也培養過 5 位以上的產品人才。" data-en="Ten years in product, in both mainland China and Taiwan, across education, HR SaaS, Web3 and skincare. I have built products from zero to one in SaaS, edtech and Web3, and planned the strategy for a product line in the RMB 100 million range on my own. I have raised efficiency by 30% through a systematic rebuild, and mentored more than five product people.">十年产品经验，在大陆和台湾都工作过，做过教育、HR SaaS、Web3 和护肤品。在 SaaS、教育科技和 Web3 都从 0 到 1 做过产品，独立规划过亿元级的产品线，通过系统性重构让效率提升 30%，也培养过 5 位以上的产品人才。</p>
+          <p class="text" data-tc="我習慣先到現場看流程、找使用的人談，再做出能操作的原型，接上現有系統。上線後核對數字，教同事使用。做決定時，以用戶行為和市場數據為準。" data-en="I start by watching the process on site and talking to the people who use it. Then I build a working prototype and connect it to existing systems. After go-live I check the numbers and train colleagues. I base decisions on user behavior and market data.">我习惯先到现场看流程、和一线使用者聊，再做出能操作的原型，对接现有系统。上线后核对数据，教同事使用。做决定时，以用户行为和市场数据为准。</p>
+          <p class="text" data-tc="目前用 Claude Code 開發自己的 App，包括旅遊可可和語言自學教室。也製作 AI 課程影片，主題有 FDE、Claude Code、Vibe Coding、AI 辦公力和 AI PM，從企劃、內容到上架都由我負責。" data-en="Right now I build my own apps with Claude Code, including a travel app and language self-study classrooms. I also make AI course videos on FDE, Claude Code, vibe coding, AI at work and AI product management, and handle everything from planning and content to publishing.">目前用 Claude Code 开发自己的 App，包括旅游可可和语言自学教室。也制作 AI 课程视频，主题有 FDE、Claude Code、Vibe Coding、AI 办公力和 AI PM，从策划、内容到发布都由我负责。</p>
+        </div>
+        <ul class="stats">
+        <li><p class="figure">10+<span class="unit" data-tc="年" data-en=" yrs">年</span></p><p class="note small" data-tc="工作經驗" data-en="work experience">工作经验</p></li>
+        <li><p class="figure">20+<span class="unit" data-tc="個" data-en="">个</span></p><p class="note small" data-tc="產品專案" data-en="product projects">产品项目</p></li>
+        <li><p class="figure">5+<span class="unit" data-tc="位" data-en="">位</span></p><p class="note small" data-tc="培養的產品人才" data-en="product people mentored">培养的产品人才</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="container">
-            <ul class="nav-list">
-                <li><a href="#about" class="nav-link" data-zh-TW="關於我" data-zh-CN="关于我" data-en="About">關於我</a></li>
-                <li><a href="#experience" class="nav-link" data-zh-TW="工作經驗" data-zh-CN="工作经验" data-en="Experience">工作經驗</a></li>
-                <li><a href="#skills" class="nav-link" data-zh-TW="技能專長" data-zh-CN="技能专长" data-en="Skills">技能專長</a></li>
-                <li><a href="#projects" class="nav-link" data-zh-TW="專案作品" data-zh-CN="项目作品" data-en="Projects">專案作品</a></li>
-                <li><a href="portfolio.html" class="nav-link" data-zh-TW="作品集" data-zh-CN="作品集" data-en="Portfolio">作品集</a></li>
-                <li><a href="#education" class="nav-link" data-zh-TW="教育背景" data-zh-CN="教育背景" data-en="Education">教育背景</a></li>
-                <li><a href="#learning" class="nav-link" data-zh-TW="學習紀錄" data-zh-CN="学习纪录" data-en="Learning Records">學習紀錄</a></li>
-                <li><a href="#contact" class="nav-link" data-zh-TW="聯絡方式" data-zh-CN="联系方式" data-en="Contact">聯絡方式</a></li>
+  <section class="band block" id="experience">
+    <div class="wrap">
+      <h2 class="section-title" data-tc="工作經驗" data-en="Experience">工作经历</h2>
+      <div class="stack">
+        <article class="card job">
+          <div>
+            <p class="label"><span data-tc="DR.WU 達爾膚" data-en="DR.WU">DR.WU 达尔肤</span><span class="date">2025–2026.11</span></p>
+            <h3 class="kicker" data-tc="AI 產品經理" data-en="AI product manager">AI 产品经理</h3>
+            <p class="text" data-tc="在保養品公司導入 NetSuite ERP、汰換簽核系統，並為品牌建立 AI 知識庫。" data-en="Rolled out NetSuite ERP at a skincare company, replaced its approval system, and built an AI knowledge base for the brand.">在护肤品公司实施 NetSuite ERP、更换审批系统，并为品牌搭建 AI 知识库。</p>
+          </div>
+          <div class="points">
+            <div>
+              <h4 class="point" data-tc="ERP 導入" data-en="ERP rollout">ERP 实施</h4>
+              <p class="text" data-tc="涵蓋採購、銷售、庫存、生產、固定資產和財務等七大流程。我負責跨部門協調、主檔整理、流程文件、操作手冊和教育訓練教材。" data-en="Covered seven processes, including purchasing, sales, inventory, production, fixed assets and finance. I handled cross-department coordination, master data, process documents, operation manuals and training materials.">覆盖采购、销售、库存、生产、固定资产和财务等七大流程。我负责跨部门协调、主数据整理、流程文档、操作手册和培训教材。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="客製開發" data-en="Custom development">定制开发</h4>
+              <p class="text" data-tc="用 SuiteScript 和 SuiteQL 自建應收應付帳齡、管理報表、批號庫存查詢和通路銷售業績等功能，並和舊系統核對數字。" data-en="Built features such as receivable and payable aging, management reports, lot inventory lookup and channel sales with SuiteScript and SuiteQL, and checked the numbers against the old system.">用 SuiteScript 和 SuiteQL 自建应收应付账龄、管理报表、批号库存查询和渠道销售业绩等功能，并和旧系统核对数据。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="簽核系統" data-en="Approval system">审批系统</h4>
+              <p class="text" data-tc="把紙本和舊系統的表單搬到新的 BPM，撰寫表單規格書，並把費用請款串接到 NetSuite。" data-en="Moved paper and legacy forms to a new BPM platform, wrote the form specifications, and connected expense claims to NetSuite.">把纸质和旧系统的表单迁到新的 BPM，撰写表单规格说明，并把费用报销对接到 NetSuite。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="電商和庫存串接" data-en="E-commerce and inventory links">电商和库存对接</h4>
+              <p class="text" data-tc="把 Shopify 訂單的日結資料串進 NetSuite，並用 RESTlet 接收庫存移轉，依先進先出分配批號。" data-en="Connected daily Shopify order totals to NetSuite, and wrote a RESTlet that receives inventory transfers and assigns lots first in, first out.">把 Shopify 订单的日结数据对接到 NetSuite，并用 RESTlet 接收库存调拨，按先进先出分配批号。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="給物流和業務用的工具" data-en="Tools for logistics and sales">给物流和业务用的工具</h4>
+              <p class="text" data-tc="用 Python 和 Streamlit 取代原本的 Excel 巨集，把訂單轉成物流出貨格式，並核對庫存和退貨。另外做了零售通路的退貨對帳和訂單轉檔工具。" data-en="Replaced Excel macros with Python and Streamlit tools that turn orders into shipping files and reconcile stock and returns. Also built tools for retail returns reconciliation and order conversion.">用 Python 和 Streamlit 取代原来的 Excel 宏，把订单转成物流发货格式，并核对库存和退货。另外做了零售渠道的退货对账和订单转换工具。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="AI 知識庫" data-en="AI knowledge base">AI 知识库</h4>
+              <p class="text" data-tc="用 LightRAG 為品牌的 AI 聊天機器人建立約 480MB 的知識庫，收錄化妝品法規、成分、市場研究和品牌資料。" data-en="Used LightRAG to build a knowledge base of about 480 MB for the brand&#x27;s AI chatbot, covering cosmetics regulations, ingredients, market research and brand material.">用 LightRAG 为品牌的 AI 聊天机器人搭建约 480MB 的知识库，收录化妆品法规、成分、市场研究和品牌资料。</p>
+            </div>
+          </div>
+          <div class="nums">
+            <div><p class="result"><span class="unit before" data-tc="約" data-en="">约</span><span data-tc="10" data-en="~10">10</span><span class="unit" data-tc="個月" data-en=" months">个月</span></p><p class="note" data-tc="從專案啟動到 2026 年 7 月上線" data-en="from kickoff to go-live in July 2026">从项目启动到 2026 年 7 月上线</p></div>
+            <div><p class="figure">34<span class="unit" data-tc="項" data-en="">项</span></p><p class="note small" data-tc="自建的 NetSuite 客製功能" data-en="NetSuite features built in-house">自建的 NetSuite 定制功能</p></div>
+          </div>
+        </article>
+        <article class="card job">
+          <div>
+            <p class="label"><span data-tc="鼎恆數位" data-en="Tripleone Digital">鼎恒数位</span><span class="date">2023.11–2025.09</span></p>
+            <h3 class="kicker" data-tc="產品經理" data-en="Product manager">产品经理</h3>
+            <p class="text" data-tc="負責 Apollo HR SaaS 產品線的策略規劃和核心功能重構。" data-en="Owned strategy and the core rebuild of the Apollo HR SaaS product line.">负责 Apollo HR SaaS 产品线的战略规划和核心功能重构。</p>
+          </div>
+          <div class="points">
+            <div>
+              <h4 class="point" data-tc="客戶訪談和年度策略" data-en="Customer interviews and strategy">客户访谈和年度战略</h4>
+              <p class="text" data-tc="從競品分析和客戶訪談找出排班管理是客戶最大的痛點，據此制定年度策略，推動 3 個大客戶續約。" data-en="Competitor analysis and customer interviews showed that shift scheduling was customers&#x27; biggest pain point. I set the annual strategy around it and helped win three major renewals.">从竞品分析和客户访谈中识别出排班管理是客户最大的痛点，据此制定年度战略，推动 3 个大客户续约。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="排班系統重構" data-en="Scheduling rebuild">排班系统重构</h4>
+              <p class="text" data-tc="獨立設計 Apollo／XE 的排班系統架構，2 個月內從 0 到 1 完成多段排班、自動排班等核心功能。" data-en="Designed the Apollo/XE scheduling architecture on my own, and completed split-shift and automatic scheduling from zero to one within two months.">独立设计 Apollo／XE 的排班系统架构，2 个月内从 0 到 1 完成多段排班、自动排班等核心功能。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="AI 產品原型" data-en="AI prototypes">AI 产品原型</h4>
+              <p class="text" data-tc="做出 HR Co-Agents 協作框架、AI 排班、釘釘人事資料串接等原型。AI 排班做過易用性測試，依痛點排出改善順序。" data-en="Built prototypes for an HR Co-Agents framework, AI scheduling and a DingTalk HR data sync. Ran usability tests on AI scheduling and ranked the fixes by pain point.">做出 HR Co-Agents 协作框架、AI 排班、钉钉人事数据对接等原型。AI 排班做过易用性测试，按痛点排出改进顺序。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="AI 黑客松" data-en="AI hackathon">AI 黑客松</h4>
+              <p class="text" data-tc="和工程師一起完成團隊第一次 AI 黑客松。PM 用 AI 產出前端原型，工程師接上真實 API，提早找出 API 的設計問題。" data-en="Ran the team&#x27;s first AI hackathon with engineers. PMs produced the front-end prototype with AI, engineers connected it to real APIs, and we caught API design problems early.">和工程师一起完成团队第一次 AI 黑客松。PM 用 AI 产出前端原型，工程师接上真实 API，提前发现 API 的设计问题。</p>
+            </div>
+          </div>
+          <div class="nums">
+            <div><p class="result">3<span class="unit" data-tc="個" data-en="">个</span></p><p class="note" data-tc="大客戶續約" data-en="major customers renewed">大客户续约</p></div>
+            <div><p class="figure">2<span class="unit" data-tc="個月" data-en=" months">个月</span></p><p class="note small" data-tc="從 0 到 1 完成排班核心功能" data-en="to build core scheduling from zero to one">从 0 到 1 完成排班核心功能</p></div>
+          </div>
+        </article>
+        <article class="card job">
+          <div>
+            <p class="label"><span data-tc="數蓬科技" data-en="Sharpdata Technology">数蓬科技</span><span class="date">2022.06–2023.05</span></p>
+            <h3 class="kicker" data-tc="資深產品經理" data-en="Senior product manager">资深产品经理</h3>
+            <p class="text" data-tc="主導 Web3 業務線的拓展，以及面向國際市場的產品設計。" data-en="Led the expansion of the Web3 business and product design for international markets.">主导 Web3 业务线的拓展，以及面向国际市场的产品设计。</p>
+          </div>
+          <div class="points">
+            <div>
+              <h4 class="point" data-tc="Smark 鏈上分析工具" data-en="Smark on-chain analytics">Smark 链上分析工具</h4>
+              <p class="text" data-tc="用 1 萬美元推廣預算帶來近萬用戶，月活躍率 65%，收入 30 萬美元。產品從數據分析起步，規劃延伸到自動化交易 Bot 和 AI 策略交易。" data-en="A US$10,000 marketing budget brought in nearly 10,000 users, a 65% monthly active rate and US$300,000 in revenue. The product started with data analysis, with automated trading bots and AI strategy trading on the roadmap.">用 1 万美元推广预算带来近万用户，月活跃率 65%，收入 30 万美元。产品从数据分析起步，规划延伸到自动化交易 Bot 和 AI 策略交易。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="Survey Cash 海外問卷 App" data-en="Survey Cash overseas survey app">Survey Cash 海外问卷 App</h4>
+              <p class="text" data-tc="串接上游平台的 SDK 取得問卷，用多個 App 搭配 ASO 獲客。零推廣費用累積 8 千名海外用戶，分成收入達數萬美元。" data-en="Sourced surveys through upstream platform SDKs, and acquired users with multiple apps and ASO. Reached 8,000 overseas users with no marketing spend, and tens of thousands of US dollars in shared revenue.">对接上游平台的 SDK 获取问卷，用多个 App 加 ASO 获客。零推广费用积累 8 千名海外用户，分成收入达数万美元。</p>
+            </div>
+          </div>
+          <div class="nums">
+            <div><p class="result"><span class="unit before" data-tc="" data-en="US$"></span><span data-tc="30" data-en="300">30</span><span class="unit" data-tc="萬美元" data-en="K">万美元</span></p><p class="note" data-tc="Smark 收入" data-en="Smark revenue">Smark 收入</p></div>
+            <div><p class="figure">65<span class="unit">%</span></p><p class="note small" data-tc="Smark 月活躍率" data-en="Smark monthly active rate">Smark 月活跃率</p></div>
+            <div><p class="figure"><span data-tc="8" data-en="8,000">8</span><span class="unit" data-tc="千" data-en="">千</span></p><p class="note small" data-tc="Survey Cash 海外用戶" data-en="Survey Cash overseas users">Survey Cash 海外用户</p></div>
+          </div>
+        </article>
+        <article class="card job">
+          <div>
+            <p class="label"><span data-tc="愛學習" data-en="Aixuexi">爱学习</span><span class="date">2020.09–2022.03</span></p>
+            <h3 class="kicker" data-tc="高級產品經理" data-en="Senior product manager">高级产品经理</h3>
+            <p class="text" data-tc="推動教育 SaaS 的業務轉型，重構內容系統，並建立知識圖譜內容中台。" data-en="Helped an education SaaS business change direction, rebuilt its content system, and built a knowledge-graph content platform.">推动教育 SaaS 的业务转型，重构内容系统，并建立知识图谱内容中台。</p>
+          </div>
+          <div class="points">
+            <div>
+              <h4 class="point" data-tc="駐點調研和系統重構" data-en="On-site research and rebuild">驻场调研和系统重构</h4>
+              <p class="text" data-tc="合作機構的課程越來越像，需要更快做出自己的教材。我駐點了解教研人員和機構的製作流程，完成一年期的重構規劃，降低系統耦合，讓內容可以重複使用。" data-en="Partner schools&#x27; courses were growing alike, and they needed faster ways to make their own materials. I worked on site with curriculum teams and partners to learn how they produced content, then completed a year-long rebuild plan that reduced coupling and made content reusable.">合作机构的课程越来越同质化，需要更快做出自己的教材。我驻场了解教研人员和机构的制作流程，完成一年期的重构规划，降低系统耦合，让内容可以复用。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="線上內容編輯器" data-en="Online content editor">在线内容编辑器</h4>
+              <p class="text" data-tc="從 0 到 1 完成文本、封面、試題和課件的編輯功能，做到出版級的所見即所得，成品可以直接送印。專案獲公司 CEO 特別獎。" data-en="Built an editor for text, covers, exam questions and slides from zero to one. It is WYSIWYG at publishing quality, so finished work goes straight to print. The project won the CEO&#x27;s special award.">从 0 到 1 完成文本、封面、试题和课件的编辑功能，做到出版级的所见即所得，成品可以直接下印。项目获公司 CEO 特别奖。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="權限和數據架構" data-en="Permissions and data">权限和数据架构</h4>
+              <p class="text" data-tc="設計系統權限和底層數據管理，讓集團 6 大事業線各自操作、共用數據。" data-en="Designed permissions and the underlying data management so that six business lines could work separately and share data.">设计系统权限和底层数据管理，让集团 6 大事业线各自操作、共享数据。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="知識圖譜中台" data-en="Knowledge graph platform">知识图谱中台</h4>
+              <p class="text" data-tc="因應大陸的雙減政策，公司轉向自適應學習硬體。我從 0 到 1 定義知識圖譜的特徵和關係，涵蓋全部學科，協助新產品落地，賣出近 8,000 台學習機，收入 2,400 萬。" data-en="After China&#x27;s Double Reduction policy, the company turned to adaptive learning hardware. I defined the graph&#x27;s features and relationships from zero to one across all subjects and helped bring the product to market. It sold nearly 8,000 learning devices, for RMB 24 million in revenue.">受双减政策影响，公司转向自适应学习硬件。我从 0 到 1 定义知识图谱的特征和关系，覆盖全部学科，协助新产品落地，卖出近 8,000 台学习机，收入 2,400 万。</p>
+            </div>
+          </div>
+          <div class="nums">
+            <div><p class="result">30<span class="unit">%</span></p><p class="note" data-tc="機構內容製作效率提升" data-en="higher content production efficiency">机构内容制作效率提升</p></div>
+            <div><p class="figure">43.6<span class="unit">%</span></p><p class="note small" data-tc="2021 年寒春季客製數量增加" data-en="more custom content, winter to spring 2021">2021 年寒春定制数增加</p></div>
+            <div><p class="figure"><span class="unit before" data-tc="" data-en="RMB "></span><span data-tc="2,400" data-en="24">2,400</span><span class="unit" data-tc="萬" data-en="M">万</span></p><p class="note small" data-tc="自適應學習業務收入" data-en="adaptive learning revenue">自适应学习业务收入</p></div>
+          </div>
+        </article>
+        <article class="card job">
+          <div>
+            <p class="label"><span data-tc="金吉列" data-en="JJL Overseas Education">金吉列</span><span class="date">2018.07–2020.09</span></p>
+            <h3 class="kicker" data-tc="高級產品經理" data-en="Senior product manager">高级产品经理</h3>
+            <p class="text" data-tc="帶領團隊從 0 到 1 打造大學長 App，並建立產品標準化體系。" data-en="Led a team that built the Daxuezhang app from zero to one, and set up product standards.">带领团队从 0 到 1 打造大学长 App，并建立产品标准化体系。</p>
+          </div>
+          <div class="points">
+            <div>
+              <h4 class="point" data-tc="市場定位" data-en="Positioning">市场定位</h4>
+              <p class="text" data-tc="從用戶調研找出「專業諮詢＋內容獲客」雙輪驅動的模式，把留學、語言培訓、移民和院校四大業務整合在同一個 App。" data-en="User research pointed to a model driven by both professional advice and content. It brought study abroad, language training, immigration and universities into one app.">通过用户调研识别“专业咨询＋内容获客”双轮驱动的模式，把留学、语培、移民和院校四大业务整合在同一个 App。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="內容和工具" data-en="Content and tools">内容和工具</h4>
+              <p class="text" data-tc="設計有獎問答、文章、短影音、直播等內容的前後台，並協助優化推薦和搜尋演算法。" data-en="Designed the front and back ends for rewarded Q&amp;A, articles, short video and live streaming, and helped improve recommendation and search.">设计有奖问答、文章、短视频、直播等内容的前后台，并协助优化推荐和搜索算法。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="用戶成長" data-en="User growth">用户增长</h4>
+              <p class="text" data-tc="後期負責註冊推廣和分銷功能，優化轉換漏斗。任職期間新增用戶 40.5 萬，諮詢轉換率提升 3.5%，註冊轉換率提升 10%。" data-en="Later owned sign-up and referral features and improved the conversion funnel. During my time there, new users reached 405,000, consultation conversion rose 3.5% and sign-up conversion rose 10%.">后期负责注册拉新和分销功能，优化转化漏斗。任职期间新增用户 40.5 万，咨询转化率提升 3.5%，注册转化率提升 10%。</p>
+            </div>
+            <div>
+              <h4 class="point" data-tc="產品標準化" data-en="Product standards">产品标准化</h4>
+              <p class="text" data-tc="為公司的 ISO 認證撰寫產品中心文件和設計規範，並完成百人規模的內部培訓。" data-en="Wrote product documents and design standards for the company&#x27;s ISO certification, and ran in-house training for about a hundred people.">为公司的 ISO 认证撰写产品中心文件和设计规范，并完成百人规模的内部培训。</p>
+            </div>
+          </div>
+          <div class="nums">
+            <div><p class="result"><span data-tc="40.5" data-en="405">40.5</span><span class="unit" data-tc="萬" data-en="K">万</span></p><p class="note" data-tc="新增用戶" data-en="new users">新增用户</p></div>
+            <div><p class="figure">10<span class="unit">%</span></p><p class="note small" data-tc="註冊轉換率提升" data-en="higher signup conversion">注册转化率提升</p></div>
+            <div><p class="figure">3.5<span class="unit">%</span></p><p class="note small" data-tc="諮詢轉換率提升" data-en="higher consultation conversion">咨询转化率提升</p></div>
+          </div>
+        </article>
+      </div>
+      <p class="text early" data-tc="更早的經歷：Fun Union 用戶增長 PM、元子育兒知識付費 PM。" data-en="Earlier roles: user growth PM at Fun Union, and paid content PM at Yuanzi Parenting.">更早的经历：Fun Union 用户增长 PM、元子育儿知识付费 PM。</p>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <h2 class="section-title" data-tc="作品" data-en="Work">作品</h2>
+      <p class="text lead" data-tc="AI 程式作品、課程和 Mockup 設計。附連結的作品，可以直接打開看。" data-en="AI-built tools, courses and product mockups. Follow a link to open the work itself.">AI 编程作品、课程和 Mockup 设计。附链接的作品，可以直接打开看。</p>
+      <div class="group">
+        <h3 class="group-title" data-tc="AI 程式作品" data-en="Built with AI">AI 编程作品</h3>
+        <div class="stack">
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="概念驗證" data-en="Proof of concept">概念验证</p>
+              <h4 class="kicker">AI_POC</h4>
+              <p class="text" data-tc="AI 人資原型的集合，用 AI 解決工作上的實際問題，收錄七個原型和紀錄。" data-en="AI prototypes for HR teams: seven prototypes and write-ups that use AI on real work problems.">AI 人力资源原型的集合，用 AI 解决工作中的实际问题，收录七个原型和记录。</p>
+              <p class="small tags" data-tc="AI 技術、概念驗證、JavaScript、React、Node.js、TailwindCSS" data-en="AI, proof of concept, JavaScript, React, Node.js, TailwindCSS">AI 技术、概念验证、JavaScript、React、Node.js、TailwindCSS</p>
+              <p class="links"><a class="link" href="https://willisofsunny.github.io/AI_POC/" data-tc="查看作品" data-en="View project">查看作品</a></p>
+              <img class="shot" src="images/hr-co-agents.webp" width="1264" height="700" alt="HR Co-Agents 原型的画面，列出助理、分析师、教练、守护者四种 AI 角色" data-alt-tc="HR Co-Agents 原型的畫面，列出助理、分析師、教練、守護者四種 AI 角色" data-alt-en="HR Co-Agents prototype showing four AI roles: assistant, analyst, coach and guardian" loading="lazy">
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="HR Co-Agents 框架" data-en="HR Co-Agents framework">HR Co-Agents 框架</h5>
+                <p class="text" data-tc="把人資工作拆成檢索資料、執行任務、策略生成和處理異常四類，由助理、分析師、教練、守護者四種 AI 角色分工，關鍵決定交還給人。" data-en="Splits HR work into retrieving data, running tasks, shaping strategy and handling exceptions. Four AI roles (assistant, analyst, coach and guardian) share the work, and people make the key decisions.">把 HR 工作拆成检索资料、执行任务、策略生成和处理异常四类，由助理、分析师、教练、守护者四种 AI 角色分工，关键决定交还给人。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="Apollo AI 排班" data-en="Apollo AI scheduling">Apollo AI 排班</h5>
+                <p class="text" data-tc="設定人力需求、員工偏好和複雜規則，再由 AI 自動排班。" data-en="Set staffing needs, employee preferences and complex rules, then let AI build the schedule.">设定人力需求、员工偏好和复杂规则，再由 AI 自动排班。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="易用性測試" data-en="Usability testing">易用性测试</h5>
+                <p class="text" data-tc="用 SUS 評分、任務難度和痛點分析檢視 AI 排班，並整合客戶回饋，排出改善順序。" data-en="Reviewed AI scheduling with SUS scores, task difficulty and pain points, added customer feedback, and ranked the fixes.">用 SUS 评分、任务难度和痛点分析评估 AI 排班，并整合客户反馈，排出改进顺序。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="AI 助手" data-en="AI assistant">AI 助手</h5>
+                <p class="text" data-tc="用自然語言對話，和 AI 一起完成任務的互動原型。" data-en="An interactive prototype for talking to AI in plain language and finishing tasks together.">用自然语言对话，和 AI 一起完成任务的交互原型。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="AI 黑客松紀錄" data-en="AI hackathon notes">AI 黑客松记录</h5>
+                <p class="text" data-tc="PM 用 AI 做原型、工程師接手開發的流程，整理成可以重複使用的 Prompt 和協作步驟。" data-en="Turned the workflow of PMs prototyping with AI and engineers taking over into reusable prompts and steps.">PM 用 AI 做原型、工程师接手开发的流程，整理成可以重复使用的 Prompt 和协作步骤。</p>
+              </div>
+            </div>
+          </article>
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="美妝合規工具" data-en="Beauty compliance tool">美妆合规工具</p>
+              <h4 class="kicker" data-tc="跨國化妝品法規稽核系統" data-en="Cross-border cosmetics compliance checker">跨国化妆品法规稽核系统</h4>
+              <p class="text" data-tc="上傳成分表，就能比對歐盟、中國、日本、加拿大和東協的化妝品法規，標出禁用成分和超過上限的濃度。比對在瀏覽器裡完成，配方不會傳出去。" data-en="Upload an ingredient list to check it against cosmetics regulations in the EU, China, Japan, Canada and ASEAN. Banned ingredients and concentrations over the limit are flagged. Everything runs in the browser, so formulas never leave it.">上传成分表，就能比对欧盟、中国、日本、加拿大和东盟的化妆品法规，标出禁用成分和超过上限的浓度。比对在浏览器里完成，配方不会传出去。</p>
+              <p class="small tags" data-tc="Next.js、TypeScript、Python、PDF 解析、GitHub Actions" data-en="Next.js, TypeScript, Python, PDF parsing, GitHub Actions">Next.js、TypeScript、Python、PDF 解析、GitHub Actions</p>
+              <p class="links"><a class="link" href="https://willisxu.github.io/AILAWFORBEAUTY/" data-tc="查看作品" data-en="View project">查看作品</a></p>
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="法規資料" data-en="Regulation data">法规数据</h5>
+                <p class="text" data-tc="從官方 PDF 擷取，收錄五個市場約 6,800 條禁用、限用和准用規定。" data-en="Extracted from official PDFs: about 6,800 entries on banned, restricted and permitted ingredients across five markets.">从官方 PDF 提取，收录五个市场约 6,800 条禁用、限用和准用规定。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="成分比對" data-en="Ingredient check">成分比对</h5>
+                <p class="text" data-tc="用 INCI 名稱、別名或 CAS 號查找，也會核對濃度上限，結果可以匯出 CSV 或 PDF。" data-en="Finds ingredients by INCI name, alias or CAS number, checks concentration limits, and exports results as CSV or PDF.">用 INCI 名称、别名或 CAS 号查找，也会核对浓度上限，结果可以导出 CSV 或 PDF。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="自動檢查" data-en="Automated checks">自动检查</h5>
+                <p class="text" data-tc="每次更新都要通過單元測試、瀏覽器測試和資料處理測試，才會部署。" data-en="Every update has to pass unit, browser and data-processing tests before it is deployed.">每次更新都要通过单元测试、浏览器测试和数据处理测试，才会部署。</p>
+              </div>
+            </div>
+          </article>
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="自己的產品" data-en="My own products">自己的产品</p>
+              <h4 class="kicker" data-tc="語言自學教室和旅遊可可" data-en="Language classrooms and a travel app">语言自学教室和旅游可可</h4>
+              <p class="text" data-tc="用 Claude Code 開發，從規劃、設計、寫程式到部署都由我完成。" data-en="Built with Claude Code. I handle everything from planning and design to code and deployment.">用 Claude Code 开发，从规划、设计、写代码到部署都由我完成。</p>
+              <p class="small tags" data-tc="TypeScript、React、Node.js、Claude API、PWA、iOS" data-en="TypeScript, React, Node.js, Claude API, PWA, iOS">TypeScript、React、Node.js、Claude API、PWA、iOS</p>
+              <p class="links"><a class="link" href="https://willisxu.github.io/nihongo-classroom/" data-tc="日文自學教室" data-en="Japanese classroom">日文自学教室</a><a class="link" href="https://willisxu.github.io/kaikou-practice/" data-tc="開口練習室" data-en="Speaking practice">开口练习室</a></p>
+              <img class="shot" src="images/nihongo.webp" width="1024" height="567" alt="日文自学教室的首页，列出今天的任务、课程和单字复习" data-alt-tc="日文自學教室的首頁，列出今天的任務、課程和單字複習" data-alt-en="Home page of the Japanese classroom with daily tasks, lessons and vocabulary review" loading="lazy">
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="日文自學教室" data-en="Japanese classroom">日文自学教室</h5>
+                <p class="text" data-tc="從五十音到 JLPT N4 共 56 課，有手寫練習、單字間隔複習和 AI 家教，沒有網路時也能上課和複習。" data-en="56 lessons from kana to JLPT N4, with handwriting practice, spaced vocabulary review and an AI tutor. Lessons and reviews also work offline.">从五十音到 JLPT N4 共 56 课，有手写练习、单词间隔复习和 AI 家教，没有网络时也能上课和复习。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="開口練習室" data-en="Speaking practice">开口练习室</h5>
+                <p class="text" data-tc="英文口說練習，60 課跟著一個 AI 導入專案學工作英文。AI 教練透過自己架的伺服器呼叫 Claude API，金鑰只放在伺服器，並限制來源和次數。" data-en="60 lessons of spoken work English that follow one AI rollout project. The AI coach calls the Claude API through my own server, which keeps the key and limits origins and request counts.">英语口语练习，60 课跟着一个 AI 落地项目学工作英语。AI 教练通过自己搭建的服务器调用 Claude API，密钥只放在服务器，并限制请求来源和次数。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="義大利文和法文教室" data-en="Italian and French classrooms">意大利文和法文教室</h5>
+                <p class="text" data-tc="沿用日文教室的架構，並包成 iOS App，課程持續增加中。" data-en="Reuse the Japanese classroom architecture and are packaged as iOS apps. Lessons are still being added.">沿用日文教室的架构，并打包成 iOS App，课程持续增加中。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="旅遊可可" data-en="Travel app">旅游可可</h5>
+                <p class="text" data-tc="iPhone 和 iPad 的旅遊行程規劃 App：搜尋地點、排進每一天、計算路程時間，並在地圖上看整趟路線。準備上架 App Store。" data-en="A trip planner for iPhone and iPad: search places, arrange each day, see travel times and view the whole route on a map. Being prepared for the App Store.">iPhone 和 iPad 的旅游行程规划 App：搜索地点、排进每一天、计算路程时间，并在地图上看整趟路线。准备上架 App Store。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="cards two">
+          <article class="card work">
+            <p class="label" data-tc="AI Agent 管理" data-en="AI agent management">AI Agent 管理</p>
+            <h4 class="kicker" data-tc="總舖師" data-en="Zongpu, an agent supervisor">总铺师</h4>
+            <p class="text" data-tc="管理多個 AI Agent 的主管程式，負責巡檢專案、整理狀態、驗收結果和寄出日報。每張任務卡都寫明驗收指令、可以改的範圍和預算上限，重要動作要我核准才執行。" data-en="A supervisor for several AI agents. It checks projects, tracks status, verifies results and sends a daily report. Each task card states the acceptance commands, what may be changed and a budget cap, and important actions run only after I approve them.">管理多个 AI Agent 的主控程序，负责巡检项目、整理状态、验收结果和发送日报。每张任务卡都写明验收命令、可以改的范围和预算上限，重要操作要我批准才执行。</p>
+            <p class="small tags" data-tc="多 Agent 協作、任務編排、驗收、人工核准、Python" data-en="Multi-agent work, task orchestration, acceptance checks, human approval, Python">多 Agent 协作、任务编排、验收、人工审批、Python</p>
+          </article>
+          <article class="card work">
+            <p class="label" data-tc="HR 系統整合" data-en="HR system integration">HR 系统集成</p>
+            <h4 class="kicker" data-tc="釘釘－Apollo 整合" data-en="DingTalk–Apollo integration">钉钉－Apollo 集成</h4>
+            <p class="text" data-tc="概念驗證。從釘釘智能人事 API 取得員工資料，清洗、轉換後同步到 Apollo，並用視覺化介面查看同步結果。" data-en="A proof of concept that pulls employee data from the DingTalk HR API, cleans and converts it, and syncs it to Apollo, with a visual interface for the results.">概念验证。从钉钉智能人事 API 获取员工数据，清洗、转换后同步到 Apollo，并用可视化界面查看同步结果。</p>
+            <p class="small tags" data-tc="API 整合、HR 系統、數據同步、ETL" data-en="API integration, HR systems, data sync, ETL">API 集成、HR 系统、数据同步、ETL</p>
+          </article>
+          <article class="card work">
+            <p class="label" data-tc="數據工具" data-en="Data tools">数据工具</p>
+            <h4 class="kicker" data-tc="數據腳本集合" data-en="Data script collection">数据脚本集合</h4>
+            <p class="text" data-tc="十個處理表格的網頁工具，上傳 Excel 或 CSV 就能用：關鍵字計數、相似公司名稱合併、詞雲、標籤統計、表格模糊比對、工時計算和時間格式轉換。" data-en="Ten web tools for spreadsheets. Upload Excel or CSV to count keywords, merge similar company names, make word clouds, count tags, fuzzy-match tables, calculate work hours and convert time formats.">十个处理表格的网页工具，上传 Excel 或 CSV 就能用：关键词计数、相似公司名称合并、词云、标签统计、表格模糊匹配、工时计算和时间格式转换。</p>
+            <p class="small tags" data-tc="數據處理、Python、數據分析" data-en="Data processing, Python, data analysis">数据处理、Python、数据分析</p>
+            <p class="links"><a class="link" href="https://947d8a13.dataphoenix.pages.dev/" data-tc="查看作品" data-en="View project">查看作品</a></p>
+          </article>
+          <article class="card work">
+            <p class="label" data-tc="地圖工具" data-en="Map tool">地图工具</p>
+            <h4 class="kicker" data-tc="座標轉換工具" data-en="Coordinate converter">坐标转换工具</h4>
+            <p class="text" data-tc="輸入地址或取得目前位置，就能在 Google（WGS84）和百度（BD09）兩種座標之間轉換。" data-en="Enter an address or use your current location to convert between Google (WGS84) and Baidu (BD09) coordinates.">输入地址或获取当前位置，就能在 Google（WGS84）和百度（BD09）两种坐标之间转换。</p>
+            <p class="small tags" data-tc="GIS、座標轉換、Web 工具" data-en="GIS, coordinate conversion, web tool">GIS、坐标转换、Web 工具</p>
+            <p class="links"><a class="link" href="https://willisofsunny.github.io/map-coordinate-system/" data-tc="查看作品" data-en="View project">查看作品</a></p>
+          </article>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="group-title" data-tc="AI 課程" data-en="AI courses">AI 课程</h3>
+        <div class="stack">
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="YouTube、B 站" data-en="YouTube and Bilibili">YouTube、B 站</p>
+              <h4 class="kicker" data-tc="四套 AI 課程影片" data-en="Four AI video courses">四套 AI 课程视频</h4>
+              <p class="text" data-tc="每套十堂，從企劃、內容到上架都由我負責。AI PM 的課程正在製作。" data-en="Ten lessons each. I handle planning, content and publishing. A course for AI product managers is in production.">每套十堂，从策划、内容到发布都由我负责。AI PM 的课程正在制作。</p>
+              <p class="small tags" data-tc="課程企劃、教材設計、影片製作、技術講解" data-en="Course planning, teaching materials, video production, technical teaching">课程策划、教材设计、视频制作、技术讲解</p>
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="前線部署工程師 FDE 十堂課" data-en="Forward deployed engineer">前线部署工程师 FDE 十堂课</h5>
+                <p class="text" data-tc="專講前線部署工程師這份工作。" data-en="All about the job of a forward deployed engineer.">专讲前线部署工程师这份工作。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="Claude Code 十堂課" data-en="Claude Code">Claude Code 十堂课</h5>
+                <p class="text" data-tc="給工程師的課，附投影片、字幕、手冊和教材。" data-en="For engineers, with slides, subtitles, a handbook and materials.">给工程师的课，附课件、字幕、手册和教材。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="Vibe Coding 十堂課" data-en="Vibe coding">Vibe Coding 十堂课</h5>
+                <p class="text" data-tc="AI 辦公力的第二季。" data-en="The second season of AI at Work.">AI 办公力的第二季。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="AI 辦公力" data-en="AI at Work">AI 办公力</h5>
+                <p class="text" data-tc="給上班族的十堂 AI 實戰課。" data-en="Ten hands-on AI lessons for office workers.">给职场人的十堂 AI 实战课。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <details class="more">
+        <summary class="btn btn-outline" data-tc="更早的 8 件產品作品" data-en="Eight earlier product projects">更早的 8 件产品作品</summary>
+      <div class="group">
+        <h3 class="group-title" data-tc="產品作品" data-en="Products">产品作品</h3>
+        <div class="stack">
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="留學服務 App" data-en="Study-abroad app">留学服务 App</p>
+              <h4 class="kicker" data-tc="金吉列大學長" data-en="JJL Daxuezhang">金吉列大学长</h4>
+              <p class="text" data-tc="傳統留學公司的轉型專案，把留學、語言培訓、移民和院校四大業務整合成一個資訊流 App，新增用戶 40.5 萬。" data-en="A transformation project for a long-established study-abroad company. It combined study abroad, language training, immigration and universities in one feed-based app, and brought in 405,000 new users.">传统留学公司的转型项目，把留学、语培、移民和院校四大业务整合成一个信息流 App，新增用户 40.5 万。</p>
+              <p class="small tags" data-tc="移動應用、資訊流、留學服務、0-1 產品" data-en="Mobile app, content feed, study abroad, zero to one">移动应用、信息流、留学服务、0-1 产品</p>
+              <p class="links"><a class="link" href="https://cx2ojb.axshare.com" data-tc="查看原型" data-en="View prototype">查看原型</a></p>
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="內容和課程" data-en="Content and classes">内容和课程</h5>
+                <p class="text" data-tc="有獎問答、文章、短影音、直播課、小班課和 1 對 1 課程。" data-en="Rewarded Q&amp;A, articles, short video, live classes, small groups and one-on-one lessons.">有奖问答、文章、短视频、直播课、小班课和 1 对 1 课程。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="社群互動" data-en="Community">社群互动</h5>
+                <p class="text" data-tc="學友群、即時通訊，以及顧問、講師和院校的個人主頁。" data-en="Study groups, messaging, and profile pages for advisers, instructors and universities.">学友群、即时通讯，以及顾问、讲师和院校的个人主页。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="原型更新" data-en="Prototype">原型更新</h5>
+                <p class="text" data-tc="原型有 70 頁，2018 年 8 月到 2019 年 5 月更新了 71 版。" data-en="A 70-page prototype, revised 71 times between August 2018 and May 2019.">原型有 70 页，2018 年 8 月到 2019 年 5 月更新了 71 版。</p>
+              </div>
+            </div>
+          </article>
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="教育 SaaS" data-en="Education SaaS">教育 SaaS</p>
+              <h4 class="kicker" data-tc="愛教研內容生產系統" data-en="Aijiaoyan content production">爱教研内容生产系统</h4>
+              <p class="text" data-tc="給教育機構的 SaaS，讓機構更快做出個性化的教材，解決課程同質化的問題，內容製作效率提升 30%。" data-en="A SaaS product that helps schools make their own teaching materials faster, so that courses stop looking alike. It raised content production efficiency by 30%.">给教育机构的 SaaS，让机构更快做出个性化的教材，解决课程同质化的问题，内容制作效率提升 30%。</p>
+              <p class="small tags" data-tc="教育科技、SaaS 平台、內容管理、效率提升" data-en="Edtech, SaaS platform, content management, efficiency">教育科技、SaaS 平台、内容管理、效率提升</p>
+              <p class="links"><a class="link" href="https://y2kh6d.axshare.com" data-tc="查看原型" data-en="View prototype">查看原型</a><a class="link" href="https://www.aixuexi.com/" data-tc="愛學習官網" data-en="Aixuexi website">爱学习官网</a></p>
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="資源庫" data-en="Library">资源库</h5>
+                <p class="text" data-tc="集中管理試題、講義和課件，用年份、教材版本、年級和學期篩選。" data-en="One place for questions, handouts and slides, filtered by year, textbook edition, grade and term.">集中管理试题、讲义和课件，用年份、教材版本、年级和学期筛选。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="生產中心" data-en="Production center">生产中心</h5>
+                <p class="text" data-tc="建立教學計畫、講義和線上課件，支援匯入 PPT、題目查重、送審和匯出 PDF。" data-en="Create teaching plans, handouts and online slides, with PPT import, duplicate-question checks, review and PDF export.">创建教学计划、讲义和在线课件，支持导入 PPT、题目查重、提交审核和导出 PDF。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="模板管理" data-en="Templates">模板管理</h5>
+                <p class="text" data-tc="把課本的樣式和結構存成模板，重複套用。" data-en="Save textbook styles and structures as templates to reuse.">把课本的样式和结构存成模板，可以反复使用。</p>
+              </div>
+            </div>
+          </article>
+          <article class="card split">
+            <div class="work">
+              <p class="label" data-tc="Web3 數據工具" data-en="Web3 data tool">Web3 数据工具</p>
+              <h4 class="kicker">Smark</h4>
+              <p class="text" data-tc="鏈上數據分析工具，幫用戶找出 Alpha 投資機會。用 1 萬美元推廣預算帶來近萬用戶，收入 30 萬美元。發展路徑從數據分析、自動化交易 Bot 到 AI 策略交易。" data-en="On-chain analytics that help users find alpha. A US$10,000 marketing budget brought in nearly 10,000 users and US$300,000 in revenue. The roadmap ran from data analysis to automated trading bots and AI strategy trading.">链上数据分析工具，帮用户找出 Alpha 投资机会。用 1 万美元推广预算带来近万用户，收入 30 万美元。发展路径从数据分析、自动化交易 Bot 到 AI 策略交易。</p>
+              <p class="small tags" data-tc="Web3、區塊鏈、數據分析、產品設計" data-en="Web3, blockchain, data analysis, product design">Web3、区块链、数据分析、产品设计</p>
+              <p class="links"><a class="link" href="https://www.figma.com/file/htvDPCZZ9JJFXFi09i3WTv/%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1?type=design&amp;node-id=0%3A1&amp;mode=design" data-tc="查看設計稿" data-en="View design">查看设计稿</a></p>
+            </div>
+            <div class="points">
+              <div>
+                <h5 class="point" data-tc="鏈上數據" data-en="On-chain data">链上数据</h5>
+                <p class="text" data-tc="查看基金、巨鯨和聰明錢的交易、持倉和總收益，比較 4 小時到 30 天的變化，找出值得關注的代幣。" data-en="See the trades, positions and total returns of funds, whales and smart money, compare changes over 4 hours to 30 days, and find tokens worth watching.">查看基金、巨鲸和聪明钱的交易、持仓和总收益，对比 4 小时到 30 天的变化，找出值得关注的代币。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="交易原型" data-en="Trading prototype">交易原型</h5>
+                <p class="text" data-tc="自動跟單可依地址組或資金比例執行，也能自訂條件，例如 24 小時內有超過 10 個地址買入同一個標的。策略模板有網格、海龜和布林通道，也有 SVM、PPO 等 AI 策略。" data-en="Copy trades by address group or share of funds, or by your own rules, such as more than ten addresses buying the same token within 24 hours. Strategy templates cover grid, turtle and Bollinger Bands, plus AI strategies such as SVM and PPO.">自动跟单可按地址组或资金比例执行，也能自定义条件，例如 24 小时内有超过 10 个地址买入同一标的。策略模板有网格、海龟和布林带，也有 SVM、PPO 等 AI 策略。</p>
+              </div>
+              <div>
+                <h5 class="point" data-tc="數據看板" data-en="Usage dashboard">数据看板</h5>
+                <p class="text" data-tc="規劃全局埋點，追蹤網頁和行動端用戶的瀏覽、留存和購買，並可匯出 Excel。" data-en="Planned tracking across the product to follow visits, retention and purchases on web and mobile, with Excel export.">规划全局埋点，追踪 Web 端和移动端用户的浏览、留存和购买，并可导出 Excel。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="cards two">
+          <article class="card work">
+            <p class="label" data-tc="海外問卷 App" data-en="Overseas survey app">海外问卷 App</p>
+            <h4 class="kicker">Survey Cash</h4>
+            <p class="text" data-tc="面向海外的付費問卷 App，用戶填問卷就能賺取報酬，問卷由上游平台的 SDK 提供。後續版本加入提現、排行榜、每日投票和數據看板。用多個 App 搭配 ASO，零推廣費用累積 8 千名海外用戶。" data-en="A paid survey app for overseas users, with surveys supplied through upstream platform SDKs. Later versions added cash-out, leaderboards, a daily poll and a data dashboard. Multiple apps and ASO brought in 8,000 users with no marketing spend.">面向海外的付费问卷 App，用户填问卷就能赚取报酬，问卷由上游平台的 SDK 提供。后续版本加入提现、排行榜、每日投票和数据看板。用多个 App 搭配 ASO，零推广费用累积 8 千名海外用户。</p>
+            <p class="small tags" data-tc="移動應用、海外市場、ASO 優化、用戶增長" data-en="Mobile app, overseas markets, ASO, user growth">移动应用、海外市场、ASO 优化、用户增长</p>
+            <p class="links"><a class="link" href="https://modao.cc/proto/3B3QWGLrqf3p2V27TNSrZ/sharing?view_mode=read_only" data-tc="查看原型" data-en="View prototype">查看原型</a></p>
+          </article>
+          <article class="card work">
+            <p class="label" data-tc="微信 H5 應用" data-en="WeChat web app">微信 H5 应用</p>
+            <h4 class="kicker">Meow Tarot</h4>
+            <p class="text" data-tc="微信上的塔羅占卜產品，用免費占卜吸引用戶，再引導到 1 對 1 諮詢和課程。用戶選愛情、工作、財運或健康，抽三張牌，翻牌後看解讀。整體視覺用 Figma 和 Midjourney 完成，設計稿做到第三版。" data-en="A tarot app inside WeChat that draws users in with free readings, then offers one-on-one sessions and courses. Users pick love, work, money or health, draw three cards, turn them over and read what they mean. The visuals were made with Figma and Midjourney, and the design reached a third version.">微信上的塔罗占卜产品，用免费占卜吸引用户，再引导到 1 对 1 咨询和课程。用户选爱情、工作、财运或健康，抽三张牌，翻牌后看解读。整体视觉用 Figma 和 Midjourney 完成，设计稿做到第三版。</p>
+            <p class="small tags" data-tc="H5 應用、UI/UX 設計、微信生態、Figma" data-en="Web app, UI/UX design, WeChat, Figma">H5 应用、UI/UX 设计、微信生态、Figma</p>
+            <p class="links"><a class="link" href="https://www.figma.com/file/X6DjMotnmUV3YGiCskXMjN/%E5%96%B5%E5%96%B5Tarot?type=design&amp;node-id=370%3A2&amp;mode=design" data-tc="查看設計稿" data-en="View design">查看设计稿</a></p>
+          </article>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="group-title" data-tc="其他專案" data-en="Other projects">其他项目</h3>
+        <div class="cards">
+          <article class="card work">
+            <h4 class="kicker" data-tc="移動應用重設計" data-en="Mobile app redesign">移动应用重设计</h4>
+            <p class="text" data-tc="重新設計用戶介面，提升用戶體驗和轉換率。" data-en="Redesigned the interface to improve user experience and conversion.">重新设计用户界面，提升用户体验和转化率。</p>
+            <p class="small tags" data-tc="UI/UX、用戶研究、A/B 測試" data-en="UI/UX, user research, A/B testing">UI/UX、用户研究、A/B 测试</p>
+          </article>
+          <article class="card work">
+            <h4 class="kicker" data-tc="數據分析平台" data-en="Data analytics platform">数据分析平台</h4>
+            <p class="text" data-tc="開發企業級的數據分析工具，支援決策。" data-en="Built enterprise data analysis tools to support decisions.">开发企业级的数据分析工具，支持决策。</p>
+            <p class="small tags" data-tc="數據分析、產品策略、企業級" data-en="Data analysis, product strategy, enterprise">数据分析、产品策略、企业级</p>
+          </article>
+          <article class="card work">
+            <h4 class="kicker" data-tc="客戶管理系統" data-en="Customer management system">客户管理系统</h4>
+            <p class="text" data-tc="設計並導入客戶關係管理方案。" data-en="Designed and rolled out a customer relationship management solution.">设计并落地客户关系管理方案。</p>
+            <p class="small tags" data-tc="CRM、流程優化、系統整合" data-en="CRM, process improvement, system integration">CRM、流程优化、系统集成</p>
+          </article>
+        </div>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band block" id="skills">
+    <div class="wrap">
+      <h2 class="section-title" data-tc="專長" data-en="Skills">技能</h2>
+      <div class="cards two">
+        <article class="card">
+          <h3 class="kicker" data-tc="AI 應用" data-en="AI applications">AI 应用</h3>
+          <p class="text" data-tc="用 AI 解決實際的產品問題，從概念驗證做到產品落地。做過 RAG 知識庫、多個 Agent 分工的框架和 AI 排班原型，也做過呼叫 Claude API 的 AI 家教和口說教練，並把機器學習、自然語言處理和電腦視覺用在產品的智慧化升級。" data-en="I use AI on real product problems, from proof of concept to launch. I have built a RAG knowledge base, a framework where several agents share the work, an AI scheduling prototype, and an AI tutor and speaking coach on the Claude API. I have also applied machine learning, natural language processing and computer vision to make products smarter.">用 AI 解决实际的产品问题，从概念验证做到产品落地。做过 RAG 知识库、多个 Agent 分工的框架和 AI 排班原型，也做过调用 Claude API 的 AI 家教和口语教练，并把机器学习、自然语言处理和计算机视觉用在产品的智能化升级。</p>
+          <ul class="skills small"><li>RAG</li><li>LightRAG</li><li data-tc="AI Agent" data-en="AI agents">AI Agent</li><li>Claude API</li><li>Claude Code</li><li data-tc="Prompt Engineering" data-en="Prompt engineering">Prompt Engineering</li><li data-tc="GPT API 整合" data-en="GPT API integration">GPT API 集成</li><li data-tc="AI 工具整合" data-en="AI tool integration">AI 工具集成</li><li data-tc="自動化流程設計" data-en="Workflow automation">自动化流程设计</li><li data-tc="產品智慧化改造" data-en="Adding AI to products">产品智能化改造</li><li data-tc="AI IDE 開發" data-en="AI IDE development">AI IDE 开发</li><li data-tc="機器學習" data-en="Machine learning">机器学习</li><li data-tc="自然語言處理" data-en="Natural language processing">自然语言处理</li><li data-tc="電腦視覺" data-en="Computer vision">计算机视觉</li><li data-tc="AI 技術應用" data-en="Applied AI">AI 技术应用</li><li data-tc="創新解決方案" data-en="New solutions">创新解决方案</li><li data-tc="前沿技術" data-en="Emerging technology">前沿技术</li></ul>
+        </article>
+        <article class="card">
+          <h3 class="kicker" data-tc="技術實作" data-en="Technical delivery">技术实现</h3>
+          <p class="text" data-tc="從前端到後端、從設計到實作都能完成，多個專案已上線並獲得用戶認可。平常用 Claude Code 開發，會寫測試、設定自動部署，也在 NetSuite 上寫過客製程式，查得動 SQL Server 裡的舊系統資料。" data-en="I can deliver from front end to back end and from design to build, and several projects have launched and won over users. I develop with Claude Code, write tests and set up automatic deployment. I have also written custom code on NetSuite and queried legacy data in SQL Server.">从前端到后端、从设计到实现都能完成，多个项目已上线并获得用户认可。平常用 Claude Code 开发，会写测试、配置自动部署，也在 NetSuite 上写过定制代码，能直接查 SQL Server 里的旧系统数据。</p>
+          <ul class="skills small"><li>Python</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>SQL</li><li>SuiteScript</li><li>Streamlit</li><li>GitHub Actions</li><li data-tc="全端開發" data-en="Full-stack development">全栈开发</li><li data-tc="產品落地" data-en="Product launch">产品落地</li><li data-tc="專案管理" data-en="Project management">项目管理</li></ul>
+        </article>
+        <article class="card">
+          <h3 class="kicker" data-tc="產品管理" data-en="Product management">产品管理</h3>
+          <p class="text" data-tc="從市場定位、競品策略到 roadmap 都做過。遇到複雜的問題，先找出本質，再把業務邏輯整理成清楚的產品架構和技術方案，讓系統能擴充、方案能重複使用。Apollo 的排班系統和愛學習的內容系統，都由我規劃重構。" data-en="I cover positioning, competitive strategy and the roadmap. With a complex problem, I find the root of it first, then turn the business logic into a clear product structure and technical plan that can grow and be reused. I planned the rebuilds of Apollo&#x27;s scheduling system and Aixuexi&#x27;s content system.">从市场定位、竞品策略到 roadmap 都做过。遇到复杂的问题，先找出本质，再把业务逻辑梳理成清晰的产品架构和技术方案，让系统可扩展、方案可复用。Apollo 的排班系统和爱学习的内容系统，都由我规划重构。</p>
+          <ul class="skills small"><li data-tc="產品 roadmap 設計" data-en="Product roadmaps">产品 roadmap 设计</li><li data-tc="市場定位分析" data-en="Market positioning">市场定位分析</li><li data-tc="競品策略制定" data-en="Competitive strategy">竞品策略制定</li><li data-tc="用戶研究" data-en="User research">用户研究</li><li data-tc="敏捷開發" data-en="Agile development">敏捷开发</li><li data-tc="0-1 產品構建" data-en="Zero-to-one products">0-1 产品构建</li><li data-tc="系統架構" data-en="System architecture">系统架构</li><li data-tc="問題分析" data-en="Problem analysis">问题分析</li><li data-tc="邏輯抽象" data-en="Abstraction">逻辑抽象</li></ul>
+        </article>
+        <article class="card">
+          <h3 class="kicker" data-tc="數據分析" data-en="Data analysis">数据分析</h3>
+          <p class="text" data-tc="先深入分析用戶行為和市場數據，再制定產品策略。Smark 做到 65% 月活躍率，Survey Cash 零推廣費用累積 8 千名海外用戶；大學長優化轉換漏斗後，註冊轉換率提升 10%。" data-en="I study user behavior and market data before setting product strategy. Smark reached a 65% monthly active rate, and Survey Cash reached 8,000 overseas users with no marketing spend. After I improved the funnel at Daxuezhang, signup conversion rose 10%.">先深入分析用户行为和市场数据，再制定产品策略。Smark 做到 65% 月活跃率，Survey Cash 零推广费用累积 8 千名海外用户；大学长优化转化漏斗后，注册转化率提升 10%。</p>
+          <ul class="skills small"><li data-tc="GA4／BigQuery 架構" data-en="GA4 and BigQuery">GA4／BigQuery 架构</li><li data-tc="增長模型構建" data-en="Growth models">增长模型构建</li><li data-tc="A/B 測試體系" data-en="A/B testing">A/B 测试体系</li><li data-tc="SQL／Python" data-en="SQL and Python">SQL／Python</li><li>Looker Studio</li><li data-tc="數據洞察分析" data-en="Data insights">数据洞察分析</li><li data-tc="用戶洞察" data-en="User insights">用户洞察</li><li data-tc="增長策略" data-en="Growth strategy">增长策略</li></ul>
+        </article>
+        <article class="card">
+          <h3 class="kicker" data-tc="團隊領導" data-en="Team leadership">团队领导</h3>
+          <p class="text" data-tc="和工程、設計、行銷等團隊緊密合作，建立標準流程，培養過 5 位以上的產品人才。在金吉列為公司的 ISO 認證撰寫產品文件，並完成百人規模的內部培訓；在鼎恆數位和工程師一起完成團隊第一次 AI 黑客松。" data-en="I work closely with engineering, design and marketing, set up standard processes, and have mentored more than five product people. At JJL I wrote product documents for the company&#x27;s ISO certification and ran in-house training for about a hundred people. At Tripleone I ran the team&#x27;s first AI hackathon with engineers.">和工程、设计、市场等团队紧密协作，建立标准流程，培养过 5 位以上的产品人才。在金吉列为公司的 ISO 认证撰写产品文档，并完成百人级的内部培训；在鼎恒数位和工程师一起完成团队第一次 AI 黑客松。</p>
+          <ul class="skills small"><li data-tc="跨部門協作" data-en="Cross-team work">跨部门协作</li><li data-tc="人才培養" data-en="Mentoring">人才培养</li><li data-tc="流程標準化建立" data-en="Process standards">流程标准化建立</li><li data-tc="OKR 管理" data-en="OKR management">OKR 管理</li><li data-tc="敏捷開發" data-en="Agile development">敏捷开发</li><li data-tc="商業分析" data-en="Business analysis">商业分析</li></ul>
+        </article>
+        <article class="card">
+          <h3 class="kicker" data-tc="用戶體驗" data-en="User experience">用户体验</h3>
+          <p class="text" data-tc="以用戶為中心。先用研究了解需求，再用設計思維規劃體驗。愛教研的內容製作效率提升 30%，大學長新增 40.5 萬用戶；AI 排班原型也做過易用性測試，依痛點排出改善順序。" data-en="I put users first: research to understand what they need, then design thinking to plan the experience. Aijiaoyan raised content production efficiency by 30%, and Daxuezhang added 405,000 users. I also ran usability tests on the AI scheduling prototype and ranked the fixes by pain point.">以用户为中心。先用研究了解需求，再用设计思维规划体验。爱教研的内容制作效率提升 30%，大学长新增 40.5 万用户；AI 排班原型也做过易用性测试，按痛点排出改进顺序。</p>
+          <ul class="skills small"><li data-tc="用戶研究" data-en="User research">用户研究</li><li data-tc="體驗設計" data-en="Experience design">体验设计</li><li data-tc="設計思維" data-en="Design thinking">设计思维</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <h2 class="section-title" data-tc="學歷與獲獎" data-en="Education">学历与获奖</h2>
+      <div class="stack">
+        <article class="card award">
+          <div>
+            <p class="label"><span data-tc="人人都是產品經理" data-en="Woshipm (product manager community)">人人都是产品经理</span><span class="date">2022</span></p>
+            <h3 class="kicker" data-tc="2022 年度優秀作者" data-en="Outstanding Author of 2022">2022 年度优秀作者</h3>
+            <p class="text" data-tc="以筆名「PM宣仔」在產品經理社群發表多篇深度文章，主題有 AI、Web3 和產品方法。2022 年 12 月獲選年度優秀作者。" data-en="I write in-depth articles on AI, Web3 and product methods under the pen name PM宣仔. The community named me an outstanding author of the year in December 2022.">以笔名“PM宣仔”在产品经理社区发表多篇深度文章，主题有 AI、Web3 和产品方法。2022 年 12 月获选年度优秀作者。</p>
+            <ul class="articles">
+            <li><a class="link" href="https://www.woshipm.com/ai/6311529.html" data-tc="讓 AI 穿過自己，用騰訊元器召喚出平行世界專家的自己" data-en="Let AI run through you: meeting an expert version of yourself with Tencent Yuanqi">让 AI 穿过自己，用腾讯元器召唤出平行世界专家的自己</a></li>
+            <li><a class="link" href="https://www.woshipm.com/ai/6244239.html" data-tc="AI+ 產品交互：重塑智能產品體驗的未來" data-en="AI and product interaction: the future of intelligent products">AI+ 产品交互：重塑智能产品体验的未来</a></li>
+            <li><a class="link" href="https://www.woshipm.com/pmd/6201171.html" data-tc="產品經理面對「未知任務」的 6 個實戰技巧" data-en="Six practical ways for product managers to handle unknown tasks">产品经理面对“未知任务”的 6 个实战技巧</a></li>
+            <li><a class="link" href="https://www.woshipm.com/it/5436230.html" data-tc="7000 字帶你搞懂 Web3.0 與中國 Web3.0 趨勢" data-en="Web3.0 and its trends in China, in 7,000 characters">7000 字带你搞懂 Web3.0 与中国 Web3.0 趋势</a></li>
             </ul>
+            <p><a class="link" href="https://www.woshipm.com/u/723249" data-tc="更多專欄文章" data-en="More articles">更多专栏文章</a></p>
+          </div>
+          <img src="images/award-2022.webp" width="1200" height="900" alt="人人都是产品经理颁发的 2022 年度优秀作者证书" data-alt-tc="人人都是產品經理頒發的 2022 年度優秀作者證書" data-alt-en="Certificate for Outstanding Author of 2022 from Woshipm" loading="lazy">
+        </article>
+        <div class="cards two">
+          <article class="card">
+            <p class="label">2010–2014</p>
+            <h3 class="kicker" data-tc="國立彰化師範大學" data-en="National Changhua University of Education">国立彰化师范大学</h3>
+            <p class="text" data-tc="會計學學士。斐陶斐榮譽學會會員，會計菁英杯團隊冠軍。" data-en="Bachelor of Accounting. Member of the Phi Tau Phi honor society, and team champion of the Accounting Elite Cup.">会计学学士。斐陶斐荣誉学会会员，会计菁英杯团队冠军。</p>
+          </article>
+          <article class="card">
+            <p class="label">2025</p>
+            <h3 class="kicker" data-tc="羅技智簡大賽亞軍" data-en="Runner-up, Logitech Smart Brief Competition">罗技智简大赛亚军</h3>
+            <p class="text" data-tc="以產品簡報和策略能力獲得亞軍。" data-en="Placed second for product presentation and strategy.">以产品简报和策略能力获得亚军。</p>
+          </article>
         </div>
-    </nav>
+      </div>
+      <div class="group" id="learning">
+      <h2 class="group-title" data-tc="學習紀錄" data-en="Learning">学习记录</h2>
+      <ul class="card rows">
+        <li class="row">
+          <p class="label">WTF Academy</p>
+          <div>
+            <h3 class="point" data-tc="Solidity 入門課程" data-en="Solidity 101">Solidity 入门课程</h3>
+            <p class="small hash"><span data-tc="證書 Hash（Goerli）" data-en="Certificate hash (Goerli)">证书 Hash（Goerli）</span><br>0x4b2248fbf354f31486723d75c8f684ed21408deb76b1588338dd671096b1a649</p>
+            <details class="cert"><summary class="link" data-tc="看證書" data-en="See certificate">看证书</summary><img src="images/cert-solidity-101.webp" width="1120" height="671" alt="WTF Academy 的 Solidity 101 课程证书" data-alt-tc="WTF Academy 的 Solidity 101 課程證書" data-alt-en="WTF Academy Solidity 101 course pass" loading="lazy"></details>
+          </div>
+        </li>
+        <li class="row">
+          <p class="label">WTF Academy</p>
+          <div>
+            <h3 class="point" data-tc="Solidity 進階課程" data-en="Solidity 102">Solidity 进阶课程</h3>
+            <p class="small hash"><span data-tc="證書 Hash（Goerli）" data-en="Certificate hash (Goerli)">证书 Hash（Goerli）</span><br>0x42ce105f5fb2befc3c4fc7afd859f78d0ccfa60279beaf36b95a617b55f19201</p>
+            <details class="cert"><summary class="link" data-tc="看證書" data-en="See certificate">看证书</summary><img src="images/cert-solidity-102.webp" width="1120" height="671" alt="WTF Academy 的 Solidity 102 课程证书" data-alt-tc="WTF Academy 的 Solidity 102 課程證書" data-alt-en="WTF Academy Solidity 102 course pass" loading="lazy"></details>
+          </div>
+        </li>
+        <li class="row">
+          <p class="label">Coursera</p>
+          <div>
+            <h3 class="point" data-tc="程式設計課程" data-en="Programming course">程序设计课程</h3>
+            <p class="text">Code Yourself! An Introduction to Programming</p>
+          </div>
+          <time class="small" datetime="2023">2023</time>
+        </li>
+        <li class="row">
+          <p class="label">Google</p>
+          <div>
+            <h3 class="point" data-tc="海外數位行銷系列課程" data-en="Global digital marketing series">海外数字营销系列课程</h3>
+            <p class="text" data-tc="Google 數位人才培養計畫，以「優秀」成績結業。" data-en="Google digital talent program. Graduated with honors.">谷歌数字人才培养计划，以“优秀”成绩结业。</p>
+            <details class="cert"><summary class="link" data-tc="看證書" data-en="See certificate">看证书</summary><img src="images/cert-google.webp" width="1120" height="817" alt="Google 数字人才培养计划结业证书" data-alt-tc="Google 數位人才培養計畫結業證書" data-alt-en="Google digital talent program certificate" loading="lazy"></details>
+          </div>
+          <time class="small" datetime="2021-09">2021.09</time>
+        </li>
+        <li class="row">
+          <p class="label" data-tc="一堂" data-en="Yitang">一堂</p>
+          <div>
+            <h3 class="point" data-tc="創業覆盤課程" data-en="Startup review course">创业复盘课程</h3>
+            <p class="text" data-tc="以「學霸學員」畢業。" data-en="Graduated as a top student.">以“学霸学员”毕业。</p>
+            <details class="cert"><summary class="link" data-tc="看證書" data-en="See certificate">看证书</summary><img src="images/cert-yitang.webp" width="1120" height="738" alt="一堂复盘营的学霸学员证书" data-alt-tc="一堂覆盤營的學霸學員證書" data-alt-en="Top student certificate from Yitang" loading="lazy"></details>
+          </div>
+          <time class="small" datetime="2023-05">2023.05</time>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- Main Content -->
-    <main class="main">
-        <!-- Contact Section (moved to top) -->
-        <section id="contact" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="聯絡方式" data-zh-CN="联系方式" data-en="Contact Information">聯絡方式</h2>
-                <div class="contact-grid">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div class="contact-info">
-                            <h3 data-zh-TW="電子郵件" data-zh-CN="电子邮件" data-en="Email">電子郵件</h3>
-                            <p>zhixuan.willis@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <div class="contact-info">
-                            <h3 data-zh-TW="電話" data-zh-CN="电话" data-en="Phone">電話</h3>
-                            <p>+886 0977-161-129<br>+86 176-1140-2837</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div class="contact-info">
-                            <h3 data-zh-TW="地點" data-zh-CN="地点" data-en="Location">地點</h3>
-                            <p data-zh-TW="上海/台北" data-zh-CN="上海/台北" data-en="Shanghai/Taipei">上海/台北</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section class="band block" id="contact">
+    <div class="wrap contact">
+      <h2 class="section-title" data-tc="聯絡方式" data-en="Contact">联系方式</h2>
+      <a class="btn" href="mailto:zhixuan.willis@gmail.com" data-tc="寫信給我" data-en="Email me">写信给我</a>
+      <a class="link" href="mailto:zhixuan.willis@gmail.com">zhixuan.willis@gmail.com</a>
+      <dl class="ways">
+        <dt data-tc="求職目標" data-en="Looking for">求职目标</dt><dd data-tc="FDE（前線部署工程師）" data-en="Forward deployed engineer">FDE（前线部署工程师）</dd>
+        <dt data-tc="目標地點" data-en="Location">目标地点</dt><dd data-tc="深圳" data-en="Shenzhen">深圳</dd>
+        <dt data-tc="電話" data-en="Phone">电话</dt><dd><a class="link" href="tel:+8617611402837">+86 176-1140-2837</a></dd>
+        <dt></dt><dd><a class="link" href="tel:+886977161129">+886 977-161-129</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
 
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="關於我" data-zh-CN="关于我" data-en="About Me">關於我</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p data-zh-TW="產品戰略專家，擅長通過數據洞察驅動產品決策，在SaaS、教育科技、Web3等領域具備從0到1構建產品的完整經驗。曾獨立主導億元級產品線戰略規劃，通過系統性重構實現30%效率提升，培養5+名產品人才。" data-zh-CN="产品战略专家，擅长通过数据洞察驱动产品决策，在SaaS、教育科技、Web3等领域具备从0到1构建产品的完整经验。曾独立主导亿元级产品线战略规划，通过系统性重构实现30%效率提升，培养5+名产品人才。" data-en="Product strategy expert skilled in data-driven product decisions across SaaS, EdTech, and Web3 sectors with complete 0-to-1 product experience. Led strategic planning for billion-dollar product lines, achieving 30% efficiency improvement through systematic restructuring and mentoring 5+ product talents.">
-                            產品戰略專家，擅長通過數據洞察驅動產品決策，在SaaS、教育科技、Web3等領域具備從0到1構建產品的完整經驗。曾獨立主導億元級產品線戰略規劃，通過系統性重構實現30%效率提升，培養5+名產品人才。
-                        </p>
-                        <p data-zh-TW="我擅長跨部門協作，與工程、設計、行銷等團隊緊密合作，確保產品能夠滿足用戶需求並達成商業目標。同時，我也具備強大的數據分析能力，能夠基於用戶行為和市場數據做出明智的產品決策。" data-zh-CN="我擅长跨部门协作，与工程、设计、营销等团队紧密合作，确保产品能够满足用户需求并达成商业目标。同时，我也具备强大的数据分析能力，能够基于用户行为和市场数据做出明智的产品决策。" data-en="I excel at cross-functional collaboration, working closely with engineering, design, and marketing teams to ensure products meet user needs and achieve business objectives. Additionally, I possess strong data analysis capabilities, enabling me to make informed product decisions based on user behavior and market data.">
-                            我擅長跨部門協作，與工程、設計、行銷等團隊緊密合作，確保產品能夠滿足用戶需求並達成商業目標。同時，我也具備強大的數據分析能力，能夠基於用戶行為和市場數據做出明智的產品決策。
-                        </p>
-                    </div>
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">10+</span>
-                            <span class="stat-label" data-zh-TW="年工作經驗" data-zh-CN="年工作经验" data-en="Years Experience">年工作經驗</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">20+</span>
-                            <span class="stat-label" data-zh-TW="產品專案" data-zh-CN="产品项目" data-en="Product Projects">產品專案</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">5+</span>
-                            <span class="stat-label" data-zh-TW="團隊領導" data-zh-CN="团队领导" data-en="Team Leadership">團隊領導</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<footer class="band">
+  <p class="wrap foot small" data-tc="© 2026 許智宣. 保留所有權利。" data-en="© 2026 Xu Zhixuan. All rights reserved.">© 2026 许智宣. 保留所有权利。</p>
+</footer>
 
-        <!-- Experience Section -->
-        <section id="experience" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="工作經驗" data-zh-CN="工作经验" data-en="Work Experience">工作經驗</h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 data-zh-TW="產品經理" data-zh-CN="产品经理" data-en="Product Manager">產品經理</h3>
-                                <span class="company" data-zh-TW="鼎恆數位" data-zh-CN="鼎恒数位" data-en="Tripleone Digital">鼎恆數位</span>
-                                <span class="period">2023.11 - 2025.09</span>
-                            </div>
-                            <ul class="achievements">
-                                <li data-zh-TW="負貫Apollo HR SaaS產品線戰略規劃與核心功能重構" data-zh-CN="负责Apollo HR SaaS产品线战略规划与核心功能重构" data-en="Responsible for Apollo HR SaaS product line strategic planning and core functionality reconstruction">負貫Apollo HR SaaS產品線戰略規劃與核心功能重構</li>
-                                <li data-zh-TW="制定年度產品戰略：通過競品分析和客戶訪談，識別排班管理為核心痛點，成功推動３個大客戶續約" data-zh-CN="制定年度产品战略：通过竞品分析和客户访谈，识别排班管理为核心痛点，成功推动３个大客户续约" data-en="Developed annual product strategy: identified scheduling management as core pain point through competitive analysis and customer interviews, successfully driving 3 major customer renewals">制定年度產品戰略：通過競品分析和客戶訪談，識別排班管理為核心痛點，成功推動３個大客戶續約</li>
-                                <li data-zh-TW="重構核心功能架構：獨立設計Apollo/XE排班系統架構，２個月內完成多段排班、自動排班等核心功能的0-1重構" data-zh-CN="重构核心功能架构：独立设计Apollo/XE排班系统架构，２个月内完成多段排班、自动排班等核心功能的0-1重构" data-en="Core functionality restructuring: independently designed Apollo/XE scheduling system architecture, completing 0-1 reconstruction of multi-segment scheduling and automated scheduling within 2 months">重構核心功能架構：獨立設計Apollo/XE排班系統架構，２個月內完成多段排班、自動排班等核心功能的0-1重構</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 data-zh-TW="資深產品經理" data-zh-CN="资深产品经理" data-en="Senior Product Manager">資深產品經理</h3>
-                                <span class="company" data-zh-TW="數蓬科技" data-zh-CN="数蓬科技" data-en="Sharpdata Technology">數蓬科技</span>
-                                <span class="period">2022.06 - 2023.05</span>
-                            </div>
-                            <ul class="achievements">
-                                <li data-zh-TW="主導Web3業務線拓展與國際化產品設計" data-zh-CN="主导Web3业务线拓展与国际化产品设计" data-en="Led Web3 business line expansion and international product design">主導Web3業務線拓展與國際化產品設計</li>
-                                <li data-zh-TW="Smark鏈上分析工具：以1萬美元推廣預算撬動近萬用戶，月活躍率道65%，實現30萬美元收入" data-zh-CN="Smark链上分析工具：以1万美元推广预算撬动近万用户，月活跃率达65%，实现30万美元收入" data-en="Smark on-chain analytics tool: leveraged $10k marketing budget to acquire nearly 10k users with 65% MAU, generating $300k revenue">Ｓmark鏈上分析工具：以1萬美元推廣預算撬動近萬用戶，月活躍率道65%，實現30萬美元收入</li>
-                                <li data-zh-TW="SurveyCash全球項目：零推廣費用下，通過ASO優化獲得8千海外用戶，分成收入達數萬美元" data-zh-CN="SurveyCash全球项目：零推广费用下，通过ASO优化获得8千海外用户，分成收入达数万美元" data-en="SurveyCash global project: acquired 8k overseas users through ASO optimization with zero marketing spend, generating tens of thousands in revenue sharing">ＳurveyCash全球項目：零推廣費用下，通過ASO優化獲得8千海外用戶，分成收入達數萬美元</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 data-zh-TW="高級產品經理" data-zh-CN="高级产品经理" data-en="Senior Product Manager">高級產品經理</h3>
-                                <span class="company" data-zh-TW="愛學習" data-zh-CN="爱学习" data-en="AiXueXi (EdTech)">愛學習</span>
-                                <span class="period">2020.09 - 2022.03</span>
-                            </div>
-                            <ul class="achievements">
-                                <li data-zh-TW="引領教育SaaS業務轉型，構建知識圖譜內容中台" data-zh-CN="引领教育SaaS业务转型，构建知识图谱内容中台" data-en="Led EdTech SaaS business transformation and built knowledge graph content platform">引領教育SaaS業務轉型，構建知識圖譜內容中台</li>
-                                <li data-zh-TW="重構內容SaaS系統底層架構，實現所見即所得編輯體驗，將機構內容制作效率提升３０%" data-zh-CN="重构内容SaaS系统底层架构，实现所见即所得编辑体验，将机构内容制作效率提升３０%" data-en="Restructured content SaaS system architecture, implemented WYSIWYG editing experience, improving institutional content creation efficiency by 30%">重構內容SaaS系統底層架構，實現所見即所得編輯體驗，將機構內容制作效率提升３０%</li>
-                                <li data-zh-TW="知識圖譜中台：從0設計並實現跨學科知識結構化，支搐2400萬收入的自適應學習業務" data-zh-CN="知识图谱中台：从0设计并实现跨学科知识结构化，支搐2400万收入的自适应学习业务" data-en="Knowledge graph platform: designed and implemented cross-disciplinary knowledge structuring from scratch, supporting $24M adaptive learning business revenue">知識圖譜中台：從0設計並實現跨學科知識結構化，支搐2400萬收入的自適應學習業務</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 data-zh-TW="高級產品經理" data-zh-CN="高级产品经理" data-en="Senior Product Manager">高級產品經理</h3>
-                                <span class="company" data-zh-TW="金吉列" data-zh-CN="金吉列" data-en="JJL Overseas Education">金吉列</span>
-                                <span class="period">2018.07 - 2020.09</span>
-                            </div>
-                            <ul class="achievements">
-                                <li data-zh-TW="0-1構建大學長平台，建立產品標準化體系" data-zh-CN="0-1构建大学长平台，建立产品标准化体系" data-en="Built university platform from 0-1 and established standardized product system">0-1構建大學長平台，建立產品標準化體系</li>
-                                <li data-zh-TW="市場定位策略：通過用戶調研識別「專業諮詢+內容獲客」的雙輪驅動模式" data-zh-CN="市场定位策略：通过用户调研识别「专业咨询+内容获客」的双轮驱动模式" data-en="Market positioning strategy: identified dual-drive model of professional consulting + content acquisition through user research">市場定位策略：通過用戶調研識別「專業諮詢+內容獲客」的雙輪驅動模式</li>
-                                <li data-zh-TW="增長策略實現：優化推薦算法和轉化漏斗，實現新增用戶40.5萬，諮詢轉化率提升3.5%，注冊轉化率提升10%" data-zh-CN="增长策略实现：优化推荐算法和转化漏斗，实现新增用户40.5万，咨询转化率提升3.5%，注册转化率提升10%" data-en="Growth strategy implementation: optimized recommendation algorithms and conversion funnels, achieving 405k new users, 3.5% consultation conversion increase, 10% registration conversion increase">增長策略實現：優化推薦算法和轉化漏斗，實現新增用戶40.5萬，諮詢轉化率提升3.5%，注冊轉化率提升10%</li>
-                            </ul>
-                            <p class="early-experience" style="margin-top: 20px; color: #64748b; font-style: italic; font-size: 0.9rem;">
-                                <span data-zh-TW="（早期經歷：Fun Union｜用戶增長 PM、元子育兒｜知識付費 PM，略）" data-zh-CN="（早期经历：Fun Union｜用户增长 PM、元子育儿｜知识付费 PM，略）" data-en="(Early Career: Fun Union | User Growth PM, Yuanzi Parenting | Knowledge Payment PM, omitted)">（早期經歷：Fun Union｜用戶增長 PM、元子育兒｜知識付費 PM，略）</span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="技能專長" data-zh-CN="技能专长" data-en="Skills & Expertise">技能專長</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3 data-zh-TW="產品管理" data-zh-CN="产品管理" data-en="Product Management">產品管理</h3>
-                        <div class="skill-items">
-                            <span class="skill-item">產品roadmap設計</span>
-                            <span class="skill-item">市場定位分析</span>
-                            <span class="skill-item">競品策略制定</span>
-                            <span class="skill-item">用戶研究</span>
-                            <span class="skill-item">敏捷開發</span>
-                            <span class="skill-item">0-1產品構建</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3 data-zh-TW="數據分析" data-zh-CN="数据分析" data-en="Data Analysis">數據分析</h3>
-                        <div class="skill-items">
-                            <span class="skill-item">GA4/BigQuery架構</span>
-                            <span class="skill-item">增長模型構建</span>
-                            <span class="skill-item">A/B測試體系</span>
-                            <span class="skill-item">SQL/Python</span>
-                            <span class="skill-item">Looker Studio</span>
-                            <span class="skill-item">數據洞察分析</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3 data-zh-TW="AI應用" data-zh-CN="AI应用" data-en="AI Applications">AI應用</h3>
-                        <div class="skill-items">
-                            <span class="skill-item">產品智能化改造</span>
-                            <span class="skill-item">自動化流程設計</span>
-                            <span class="skill-item">AI工具集成</span>
-                            <span class="skill-item">GPT API集成</span>
-                            <span class="skill-item">Prompt Engineering</span>
-                            <span class="skill-item">AI IDE開發</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3 data-zh-TW="團隊領導" data-zh-CN="团队领导" data-en="Team Leadership">團隊領導</h3>
-                        <div class="skill-items">
-                            <span class="skill-item">跨部門協作</span>
-                            <span class="skill-item">人才培養</span>
-                            <span class="skill-item">流程標準化建立</span>
-                            <span class="skill-item">OKR管理</span>
-                            <span class="skill-item">敖捷開發</span>
-                            <span class="skill-item">商業分析</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="專案作品" data-zh-CN="项目作品" data-en="Featured Projects">專案作品</h2>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <div class="project-content">
-                            <h3 data-zh-TW="移動應用重設計" data-zh-CN="移动应用重设计" data-en="Mobile App Redesign">移動應用重設計</h3>
-                            <p data-zh-TW="重新設計用戶界面，提升用戶體驗和轉換率" data-zh-CN="重新设计用户界面，提升用户体验和转换率" data-en="Redesigned user interface to improve user experience and conversion rates">重新設計用戶界面，提升用戶體驗和轉換率</p>
-                            <div class="project-tags">
-                                <span class="tag">UI/UX</span>
-                                <span class="tag">用戶研究</span>
-                                <span class="tag">A/B測試</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div class="project-content">
-                            <h3 data-zh-TW="數據分析平台" data-zh-CN="数据分析平台" data-en="Data Analytics Platform">數據分析平台</h3>
-                            <p data-zh-TW="開發企業級數據分析工具，支援決策制定" data-zh-CN="开发企业级数据分析工具，支持决策制定" data-en="Developed enterprise-level data analytics tools to support decision making">開發企業級數據分析工具，支援決策制定</p>
-                            <div class="project-tags">
-                                <span class="tag">數據分析</span>
-                                <span class="tag">產品策略</span>
-                                <span class="tag">企業級</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <div class="project-content">
-                            <h3 data-zh-TW="客戶管理系統" data-zh-CN="客户管理系统" data-en="Customer Management System">客戶管理系統</h3>
-                            <p data-zh-TW="設計並實施客戶關係管理解決方案" data-zh-CN="设计并实施客户关系管理解决方案" data-en="Designed and implemented customer relationship management solutions">設計並實施客戶關係管理解決方案</p>
-                            <div class="project-tags">
-                                <span class="tag">CRM</span>
-                                <span class="tag">流程優化</span>
-                                <span class="tag">系統整合</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="教育背景" data-zh-CN="教育背景" data-en="Education Background">教育背景</h2>
-                <div class="education-content">
-                    <div class="education-item">
-                        <div class="education-header">
-                            <h3 data-zh-TW="國立彰化師範大學" data-zh-CN="国立彰化师范大学" data-en="National Changhua University of Education">國立彰化師範大學</h3>
-                            <span class="degree" data-zh-TW="會計學學士" data-zh-CN="会计学学士" data-en="Bachelor of Accounting">會計學學士</span>
-                            <span class="period">2010-2014</span>
-                        </div>
-                        <div class="education-achievements">
-                            <div class="achievement-item">
-                                <i class="fas fa-award"></i>
-                                <span data-zh-TW="斐陶斐榮譽學會會員" data-zh-CN="斐陶斐荣誉学会会员" data-en="Phi Tau Phi Honor Society Member">斐陶斐榮譽學會會員</span>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-trophy"></i>
-                                <span data-zh-TW="會計菁英杯團隊冠軍" data-zh-CN="会计菁英杯团队冠军" data-en="Accounting Elite Cup Team Champion">會計菁英杯團隊冠軍</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="industry-influence">
-                        <h4 data-zh-TW="行業影響力" data-zh-CN="行业影响力" data-en="Industry Influence">行業影響力</h4>
-                        <div class="influence-items">
-                            <a class="influence-item-with-image influence-link" href="https://www.woshipm.com/u/723249" target="_blank" rel="noopener">
-                                <div class="influence-image">
-                                    <img src="image/2022年年度作家.JPEG" alt="2022年度作家證書" class="influence-award-image">
-                                </div>
-                                <div class="influence-details">
-                                    <h5 data-zh-TW="《人人都是產品經理》2022年度作者" data-zh-CN="《人人都是产品经理》2022年度作者" data-en="Product Manager Community 2022 Annual Author">《人人都是產品經理》2022年度作者</h5>
-                                    <p data-zh-TW="在產品經理社群發表多篇深度文章，獲得年度作者殊榮" data-zh-CN="在产品经理社群发表多篇深度文章，获得年度作者殊荣" data-en="Published multiple in-depth articles in the Product Manager Community, earning Annual Author recognition">在產品經理社群發表多篇深度文章，獲得年度作者殊榮</p>
-                                </div>
-                                <div class="link-indicator">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </div>
-                            </a>
-                            <div class="influence-item-with-image">
-                                <div class="influence-image">
-                                    <img src="image/人人都是產品經理.webp" alt="人人都是產品經理平台" class="influence-platform-image">
-                                </div>
-                                <div class="influence-details">
-                                    <h5 data-zh-TW="2025羅技智簡大賽亞軍" data-zh-CN="2025罗技智简大赛亚军" data-en="2025 Logitech Smart Brief Competition Runner-up">2025羅技智簡大賽亞軍</h5>
-                                    <p data-zh-TW="在羅技智簡大賽中展現卓越的產品簡報與策略能力" data-zh-CN="在罗技智简大赛中展现卓越的产品简报与策略能力" data-en="Demonstrated exceptional product presentation and strategic capabilities in the Logitech Smart Brief Competition">在羅技智簡大賽中展現卓越的產品簡報與策略能力</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Learning Records Section -->
-        <section id="learning" class="section">
-            <div class="container">
-                <h2 class="section-title" data-zh-TW="學習紀錄" data-zh-CN="学习纪录" data-en="Learning Records">學習紀錄</h2>
-                <div class="learning-grid">
-                    <!-- WTF Academy - Solidity 101 -->
-                    <div class="learning-card">
-                        <div class="learning-image">
-                            <img src="image/Solidity入门课程.png" alt="Solidity 101 Course">
-                        </div>
-                        <div class="learning-content">
-                            <h3>WTF Academy</h3>
-                            <h4 data-zh-TW="Solidity 入門課程" data-zh-CN="Solidity 入门课程" data-en="Solidity 101 Course">Solidity 入門課程</h4>
-                            <div class="certificate-hash">
-                                <span class="hash-label" data-zh-TW="證書Hash (Geroli):" data-zh-CN="证书Hash (Geroli):" data-en="Certificate Hash (Geroli):">證書Hash (Geroli):</span>
-                                <code>0x4b2248fbf354f31486723d75c8f684ed21408deb76b1588338dd671096b1a649</code>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- WTF Academy - Solidity 102 -->
-                    <div class="learning-card">
-                        <div class="learning-image">
-                            <img src="image/solidity进阶课程.png" alt="Solidity 102 Course">
-                        </div>
-                        <div class="learning-content">
-                            <h3>WTF Academy</h3>
-                            <h4 data-zh-TW="Solidity 進階課程" data-zh-CN="Solidity 进阶课程" data-en="Solidity 102 Course">Solidity 進階課程</h4>
-                            <div class="certificate-hash">
-                                <span class="hash-label" data-zh-TW="證書Hash (Geroli):" data-zh-CN="证书Hash (Geroli):" data-en="Certificate Hash (Geroli):">證書Hash (Geroli):</span>
-                                <code>0x42ce105f5fb2befc3c4fc7afd859f78d0ccfa60279beaf36b95a617b55f19201</code>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Coursera -->
-                    <div class="learning-card">
-                        <div class="learning-image">
-                            <img src="image/Coursera 程序设计课.png" alt="Coursera Programming Course">
-                        </div>
-                        <div class="learning-content">
-                            <h3>Coursera</h3>
-                            <h4 data-zh-TW="程序設計課程" data-zh-CN="程序设计课程" data-en="Programming Course">程序設計課程</h4>
-                        </div>
-                    </div>
-
-                    <!-- Google -->
-                    <div class="learning-card">
-                        <div class="learning-image">
-                            <img src="image/谷歌 出海营销.jpeg" alt="Google Marketing Course">
-                        </div>
-                        <div class="learning-content">
-                            <h3>Google</h3>
-                            <h4 data-zh-TW="出海營銷課程" data-zh-CN="出海营销课程" data-en="Global Marketing Course">出海營銷課程</h4>
-                            <p class="achievement-badge" data-zh-TW="優秀成績畢業" data-zh-CN="优秀成绩毕业" data-en="Graduated with Honors">優秀成績畢業</p>
-                        </div>
-                    </div>
-
-                    <!-- 一堂 -->
-                    <div class="learning-card">
-                        <div class="learning-image">
-                            <img src="image/创业复盘课.jpeg" alt="Startup Review Course">
-                        </div>
-                        <div class="learning-content">
-                            <h3 data-zh-TW="一堂" data-zh-CN="一堂" data-en="Yitang">一堂</h3>
-                            <h4 data-zh-TW="創業復盤課程" data-zh-CN="创业复盘课程" data-en="Startup Review Course">創業復盤課程</h4>
-                            <p class="achievement-badge" data-zh-TW="學霸學員畢業" data-zh-CN="学霸学员毕业" data-en="Top Student Graduate">學霸學員畢業</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p data-zh-TW="© 2025 許智宣. 保留所有權利。" data-zh-CN="© 2025 许智宣. 保留所有权利。" data-en="© 2025 Xu Zhixuan. All rights reserved.">© 2025 許智宣. 保留所有權利。</p>
-        </div>
-    </footer>
-
-    <!-- Floating Portfolio Button -->
-    <a href="portfolio.html" class="floating-portfolio-btn" data-tooltip="查看作品集">
-        <i class="fas fa-briefcase"></i>
-    </a>
-
-    <script src="script.js"></script>
+<script>
+{
+  // 語言切換：頁面預設是簡體，繁體和英文放在 data-tc、data-en。選過之後記住選擇。
+  const texts = document.querySelectorAll('[data-en]');
+  const images = document.querySelectorAll('[data-alt-en]');
+  const buttons = document.querySelectorAll('[data-lang]');
+  const titles = { 'zh-Hant': '許智宣', 'zh-Hans': '许智宣', en: 'Xu Zhixuan' };
+  texts.forEach(el => { el.dataset.sc = el.textContent; });
+  images.forEach(el => { el.dataset.altSc = el.alt; });
+  const show = lang => {
+    const key = lang === 'zh-Hans' ? 'Sc' : lang === 'en' ? 'En' : 'Tc';
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    texts.forEach(el => { el.textContent = el.dataset[key.toLowerCase()]; });
+    images.forEach(el => { el.alt = el.dataset['alt' + key]; });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  const zh = (navigator.languages || [navigator.language]).find(l => /^zh/i.test(l));
+  const guess = !zh ? 'en' : /hant|tw|hk|mo/i.test(zh) ? 'zh-Hant' : 'zh-Hans';
+  const start = titles[saved] ? saved : guess;
+  if (start !== 'zh-Hans') show(start);
+  // 桌機直接展開更早的作品，手機先收合
+  if (matchMedia('(min-width: 1024px)').matches) document.querySelector('.more').open = true;
+  buttons.forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.lang);
+    try { localStorage.setItem('lang', b.dataset.lang); } catch {}
+  }));
+}
+</script>
 </body>
 </html>
